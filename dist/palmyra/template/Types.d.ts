@@ -1,6 +1,7 @@
 import { IEndPoint, IEndPointOptions, MultiEndPoint } from '@palmyralabs/palmyra-wire';
 import { DataGridPluginOptions, IExportOptions, PalmyraGridOptions } from '@palmyralabs/rt-forms';
-import { FC, JSX } from 'react';
+import { IDataGridDefaultControlConfig } from '@palmyralabs/rt-forms-mantine';
+import { FC, JSX, ReactNode } from 'react';
 type ITitle = string | {
     grid?: string;
     new?: string;
@@ -37,10 +38,16 @@ interface IFormEditInput extends IPageInput {
     onSaveFailure?: (e: any) => void;
     preSave?: (data: any) => any;
     onDataRefresh?: (data: any) => void;
+    onQueryData?: (data: any) => any;
     aclCode?: string;
+    aclCheck?: (code?: string) => boolean;
     formRef?: any;
     customRequestData?: Record<string, any>;
     successMsg?: string;
+    saveOverride?: (formData: any) => Promise<any>;
+    saveDisabled?: boolean;
+    customBtn?: ReactNode;
+    headerContent?: ReactNode;
 }
 interface IFormNewInput extends IPageInput, IFormInput {
     options?: IOptions;
@@ -51,17 +58,32 @@ interface IFormNewInput extends IPageInput, IFormInput {
     endPoint: string;
     formListener?: any;
     aclCode?: string;
+    aclCheck?: (code?: string) => boolean;
     onSaveSuccess?: (data: any) => void;
     onSaveFailure?: (e: any) => void;
     onQueryData?: (e: any) => void;
     preSave?: (data: any) => any;
     formRef?: any;
     customRequestData?: Record<string, any>;
+    saveOverride?: (formData: any) => Promise<any>;
+    saveDisabled?: boolean;
+    customBtn?: ReactNode;
+    headerContent?: ReactNode;
 }
 interface IFormViewInput extends IPageInput, IFormInput {
     options: IOptions;
     id: string;
     children: any;
+    customBtn?: ReactNode;
+    headerContent?: ReactNode;
+    leftContent?: ReactNode;
+    onQueryData?: (data: any) => any;
+    formRef?: any;
+    aclCode?: string;
+    aclCheck?: (code?: string) => boolean;
+    showEditButton?: boolean;
+    showBackButton?: boolean;
+    isEnableEdit?: boolean;
 }
 interface IGridInput {
     customizer?: PalmyraGridOptions<any>['customizer'];
@@ -89,8 +111,23 @@ interface ISummaryGridInput extends IPageInput, IGridInput {
 }
 interface SummaryGridPluginOptions extends DataGridPluginOptions {
     newRecord: () => void;
+    exportOptions?: IExportOptions;
 }
 interface PopupGridPluginOptions extends DataGridPluginOptions {
     setFormData: (d: any) => void;
+    exportOptions?: IExportOptions;
 }
-export type { IPageInput, IFormEditInput, IFormNewInput, IFormViewInput, ITitle, ISummaryGridInput, IFormInput, IOptions, SummaryGridPluginOptions, PopupGridPluginOptions };
+interface ITemplateGridControlConfig extends IDataGridDefaultControlConfig {
+    addText?: string;
+    addVisible?: boolean;
+    onNewClick?: () => void;
+    aclCode?: string;
+    aclCheck?: (code?: string) => boolean;
+    filterField?: ReactNode;
+    customBtn?: ReactNode;
+    exportFormats?: Record<string, string>;
+    filters?: Record<string, any>;
+    setFilters?: (f: Record<string, any>) => void;
+    onClearFilters?: () => void;
+}
+export type { IPageInput, IFormEditInput, IFormNewInput, IFormViewInput, ITitle, ISummaryGridInput, IFormInput, IOptions, SummaryGridPluginOptions, PopupGridPluginOptions, ITemplateGridControlConfig };

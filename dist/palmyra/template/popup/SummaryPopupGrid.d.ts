@@ -1,9 +1,10 @@
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import { ISummaryGridInput } from '../Types';
 interface IPopupGridInput extends ISummaryGridInput {
     EditFormlet: FC;
     NewFormlet: FC;
     gridRef?: any;
+    size?: string | number;
     width?: any;
     height?: string;
     minWidth?: string;
@@ -15,6 +16,9 @@ interface IPopupGridInput extends ISummaryGridInput {
     popup?: 'dialog' | 'drawer';
     onSaveSuccess?: (data: any) => void;
     onSaveFailure?: (e: any) => void;
+    selectable?: 'single' | 'multi' | boolean;
+    onSelectionChange?: (rows: any[]) => void;
+    selectionBarContent?: (rows: any[], clear: () => void) => ReactNode;
 }
 declare function SummaryPopupGrid(props: IPopupGridInput): import("react").JSX.Element;
 export { SummaryPopupGrid };

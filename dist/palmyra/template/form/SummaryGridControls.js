@@ -1,11 +1,12 @@
-import { jsxs as s, Fragment as u, jsx as t } from "react/jsx-runtime";
-import { QuickSearch as c, FilterButton as a, ColumnChooserButton as m, ExportDataButton as d } from "@palmyralabs/rt-forms-mantine";
-import { Button as h } from "@mantine/core";
-const C = (n) => {
-  const { getPluginOptions: i, ...o } = n, e = i ? i() : {}, r = e.columnChooser || {}, l = r.visible !== !1 && Array.isArray(o.columns) && o.columns.length > 0;
-  return /* @__PURE__ */ s(u, { children: [
-    o.quickSearch && /* @__PURE__ */ t(
-      c,
+import { jsxs as n, Fragment as h, jsx as r } from "react/jsx-runtime";
+import { QuickSearch as C, FilterButton as b, ColumnChooserButton as f, ExportDataButton as x } from "@palmyralabs/rt-forms-mantine";
+import { Button as i } from "@mantine/core";
+const p = (t) => t ? Object.values(t).filter((l) => l != null && l !== "").length : 0, y = (t) => t.addVisible !== !1 && (!t.aclCode || !t.aclCheck || t.aclCheck(t.aclCode)), R = (t) => {
+  const { getPluginOptions: l, ...o } = t, e = l ? l() : {}, s = e.columnChooser || {}, a = s.visible !== !1 && Array.isArray(o.columns) && o.columns.length > 0, d = e.exportFormats || o.exportOptions || { csv: "CSV" }, u = y(e), m = e.onNewClick || (() => t.newRecord()), c = p(e.filters);
+  return /* @__PURE__ */ n(h, { children: [
+    e.filterField,
+    o.quickSearch && /* @__PURE__ */ r(
+      C,
       {
         width: "200",
         queryRef: o.queryRef,
@@ -13,38 +14,44 @@ const C = (n) => {
         ...e.quickSearch
       }
     ),
-    /* @__PURE__ */ t(a, { ...o }),
-    l && /* @__PURE__ */ t(
-      m,
+    /* @__PURE__ */ r(b, { ...o }),
+    c > 0 && e.onClearFilters && /* @__PURE__ */ n(i, { variant: "subtle", className: "py-reset-button", onClick: e.onClearFilters, children: [
+      "Clear filters (",
+      c,
+      ")"
+    ] }),
+    a && /* @__PURE__ */ r(
+      f,
       {
         columns: o.columns,
         tableRef: o.tableRef,
-        title: r.title,
-        ungroupedLabel: r.ungroupedLabel,
-        width: r.width
+        title: s.title,
+        ungroupedLabel: s.ungroupedLabel,
+        width: s.width
       }
     ),
-    /* @__PURE__ */ t(
-      d,
+    /* @__PURE__ */ r(
+      x,
       {
-        exportOption: { csv: "CSV" },
+        exportOption: d,
         visible: e.export?.visible,
         disabled: e.export?.disabled,
         queryRef: o.queryRef,
         ...e.export
       }
     ),
-    /* @__PURE__ */ t(
-      h,
+    e.customBtn,
+    u && /* @__PURE__ */ r(
+      i,
       {
-        onClick: () => n.newRecord(),
+        onClick: m,
         ...e.add,
         className: "py-action-button",
-        children: "Add"
+        children: e.addText || "Add"
       }
     )
   ] });
 };
 export {
-  C as SummaryGridControls
+  R as SummaryGridControls
 };

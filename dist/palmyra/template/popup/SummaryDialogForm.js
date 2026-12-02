@@ -1,70 +1,75 @@
-import { jsx as t, Fragment as C, jsxs as a } from "react/jsx-runtime";
-import { Modal as L, Button as c } from "@mantine/core";
-import { useDisclosure as B } from "@mantine/hooks";
-import { forwardRef as H, useState as P, useRef as F, useImperativeHandle as Q } from "react";
-import { I as _ } from "../../../chunks/index2.js";
-import { M as d } from "../../../chunks/index3.js";
-import { useSaveForm as q } from "../hooks/useSaveForm.js";
-import { getTitle as N } from "../util/TitleUtil.js";
-import { EditForm as z } from "./EditForm.js";
-import { NewForm as A } from "./NewForm.js";
-const oe = H((e, D) => {
-  const [m, { open: w, close: u }] = B(!1), l = e.idKey || "id", [o, s] = P(void 0), R = F(0), f = e.gridRef, E = D || F(null);
-  Q(E, () => ({ setData: s }), [f]);
-  const S = () => {
-    s(void 0), u();
-  }, M = (i) => {
-    s(void 0), g(), u(), e.onSaveSuccess?.(i);
-  }, g = () => {
-    R.current += 1, f.current.refresh();
-  }, k = (i) => {
+import { jsx as t, Fragment as F, jsxs as a } from "react/jsx-runtime";
+import { Modal as P, Button as c } from "@mantine/core";
+import { useDisclosure as Q } from "@mantine/hooks";
+import { forwardRef as _, useState as q, useRef as N, useImperativeHandle as A } from "react";
+import { I as G } from "../../../chunks/index2.js";
+import { M as r } from "../../../chunks/index4.js";
+import { useSaveForm as J } from "../hooks/useSaveForm.js";
+import { getTitle as D } from "../util/TitleUtil.js";
+import { EditForm as U } from "./EditForm.js";
+import { NewForm as X } from "./NewForm.js";
+const le = _((e, g) => {
+  const [m, { open: R, close: u }] = Q(!1), l = e.idKey || "id", M = e.dialogWidth || e.width, f = e.dialogHeight || e.height, h = e.dialogMinWidth || e.minWidth, E = e.size || M, [o, d] = q(void 0), k = N(0), S = e.gridRef, x = g || N(null);
+  A(x, () => ({ setData: d }), [S]);
+  const v = () => {
+    d(void 0), u();
+  }, I = (i) => {
+    d(void 0), K(), u(), e.onSaveSuccess?.(i);
+  }, K = () => {
+    k.current += 1, S.current.refresh();
+  }, T = (i) => {
     e.onSaveFailure?.(i);
-  }, x = (i) => {
+  }, W = (i) => {
     e.onSaveSuccess?.(i);
-  }, I = (i) => (S(), !1);
-  o !== void 0 && !m && w();
+  }, z = (i) => (v(), !1);
+  o !== void 0 && !m && R();
   const {
-    doCancel: v,
-    doSaveClose: b,
-    doSaveNew: K,
-    handleKeyPress: r,
-    setValid: h,
+    doCancel: b,
+    doSaveClose: y,
+    doSaveNew: O,
+    handleKeyPress: s,
+    setValid: C,
     isValid: n,
-    formRef: y
-  } = q({ onCancel: S, onComplete: M, onFailure: k, onSave: x }), T = e.EditFormlet, p = e.NewFormlet, O = o?.[l] ? N(e.title, "edit") : N(e.title, "new"), V = e.customDataSection?.new || "", j = e.customDataSection?.edit || "";
-  return /* @__PURE__ */ t(C, { children: /* @__PURE__ */ a(
-    L,
+    formRef: w
+  } = J({ onCancel: v, onComplete: I, onFailure: T, onSave: W }), V = e.EditFormlet, j = e.NewFormlet, H = o?.[l] ? D(e.title, "edit") : D(e.title, "new"), L = e.customDataSection?.new || "", B = e.customDataSection?.edit || "";
+  return /* @__PURE__ */ t(F, { children: /* @__PURE__ */ a(
+    P,
     {
       opened: m,
-      onClose: v,
-      onKeyDown: r,
-      title: O,
+      onClose: b,
+      onKeyDown: s,
+      title: H,
       centered: !0,
+      size: E,
+      styles: {
+        content: h ? { minWidth: h } : void 0,
+        body: f ? { height: f, overflow: "auto" } : void 0
+      },
       children: [
         o?.[l] ? /* @__PURE__ */ t(
-          z,
+          U,
           {
-            setValid: h,
-            formRef: y,
-            onQueryFailure: I,
-            handleKeyPress: r,
+            setValid: C,
+            formRef: w,
+            onQueryFailure: z,
+            handleKeyPress: s,
             options: e.options,
-            customDataSection: j,
+            customDataSection: B,
             ...e.options,
             id: o?.[l],
-            FORMLET: T
+            FORMLET: V
           }
         ) : /* @__PURE__ */ t(
-          A,
+          X,
           {
-            setValid: h,
-            formRef: y,
-            customDataSection: V,
-            handleKeyPress: r,
+            setValid: C,
+            formRef: w,
+            customDataSection: L,
+            handleKeyPress: s,
             options: e.options,
             ...e.options,
             initialData: o,
-            FORMLET: p
+            FORMLET: j
           }
         ),
         /* @__PURE__ */ a("div", { className: "py-drawer-form-btn-container", children: [
@@ -72,20 +77,20 @@ const oe = H((e, D) => {
             c,
             {
               className: "py-cancel-filled-button",
-              onClick: v,
+              onClick: b,
               tabIndex: -1,
-              leftSection: /* @__PURE__ */ t(_, { className: "py-button-icon" }),
+              leftSection: /* @__PURE__ */ t(G, { className: "py-button-icon" }),
               children: "Cancel"
             }
           ),
-          !o?.[l] && e.enableSaveVariants ? /* @__PURE__ */ a(C, { children: [
+          !o?.[l] && e.enableSaveVariants ? /* @__PURE__ */ a(F, { children: [
             /* @__PURE__ */ t("div", { children: /* @__PURE__ */ a(
               c,
               {
                 disabled: !n,
                 className: n ? "py-filled-button" : "py-disabled-button",
-                onClick: K,
-                leftSection: /* @__PURE__ */ t(d, { className: "py-button-icon" }),
+                onClick: O,
+                leftSection: /* @__PURE__ */ t(r, { className: "py-button-icon" }),
                 children: [
                   /* @__PURE__ */ t("u", { children: "S" }),
                   "ave & New"
@@ -97,8 +102,8 @@ const oe = H((e, D) => {
               {
                 disabled: !n,
                 className: n ? "py-filled-button" : "py-disabled-button",
-                onClick: b,
-                leftSection: /* @__PURE__ */ t(d, { className: "py-button-icon" }),
+                onClick: y,
+                leftSection: /* @__PURE__ */ t(r, { className: "py-button-icon" }),
                 children: [
                   /* @__PURE__ */ t("u", { children: "S" }),
                   "ave & Close"
@@ -110,8 +115,8 @@ const oe = H((e, D) => {
             {
               disabled: !n,
               className: n ? "py-filled-button" : "py-disabled-button",
-              onClick: b,
-              leftSection: /* @__PURE__ */ t(d, { className: "py-button-icon" }),
+              onClick: y,
+              leftSection: /* @__PURE__ */ t(r, { className: "py-button-icon" }),
               children: [
                 /* @__PURE__ */ t("u", { children: "S" }),
                 "ave"
@@ -124,5 +129,5 @@ const oe = H((e, D) => {
   ) });
 });
 export {
-  oe as SummaryDialogForm
+  le as SummaryDialogForm
 };

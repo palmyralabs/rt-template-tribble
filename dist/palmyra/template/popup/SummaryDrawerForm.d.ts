@@ -7,6 +7,10 @@ interface IDialogGridFormInput {
     gridRef: any;
     title?: any;
     idKey?: string;
+    size?: string | number;
+    width?: string | number;
+    height?: string;
+    minWidth?: string;
     dialogHeight?: string;
     dialogWidth?: string;
     dialogMinWidth?: string;

@@ -1,66 +1,75 @@
-import { jsx as o, jsxs as n } from "react/jsx-runtime";
-import { useState as g, useRef as N } from "react";
-import { useNavigate as b } from "react-router-dom";
-import { toast as c } from "react-toastify";
-import { PalmyraEditForm as v } from "@palmyralabs/rt-forms";
-import { Button as l } from "@mantine/core";
-import { F as p } from "../../../chunks/index.js";
-import { I as D } from "../../../chunks/index2.js";
-import { getTitle as w } from "../util/TitleUtil.js";
-function V(e) {
-  const m = b(), [s, d] = g(!1), r = N(null), f = e.id, h = e.pageName, u = () => {
-    c.error("Something went wrong Please try again later.. ");
-  }, i = () => {
-    r.current.saveData().then((a) => {
-      a && (e.successMsg && c.success(e.successMsg), m("../" + h));
+import { jsx as n, jsxs as c } from "react/jsx-runtime";
+import { useState as C, useRef as N } from "react";
+import { useNavigate as R } from "react-router-dom";
+import { toast as o } from "react-toastify";
+import { PalmyraEditForm as k } from "@palmyralabs/rt-forms";
+import { Button as u } from "@mantine/core";
+import { F } from "../../../chunks/index.js";
+import { I as w } from "../../../chunks/index2.js";
+import { getTitle as q } from "../util/TitleUtil.js";
+function I(e) {
+  const f = R(), [r, h] = C(!1), i = e.formRef ? e.formRef : N(null), v = e.id, D = e.pageName, s = e.aclCode && e.aclCheck ? e.aclCheck(e.aclCode) : !0, y = () => {
+    o.error("Something went wrong Please try again later.. ");
+  }, g = (t, a) => {
+    const d = { ...t?.current?.getData() || {}, ...a || {} };
+    return t.current?.setData(d), d;
+  }, l = () => {
+    if (!s) {
+      o.error("You do not have permission to perform this action");
+      return;
+    }
+    e.customRequestData && g(i, e.customRequestData), (e.saveOverride ? e.saveOverride(i.current?.getData()) : i.current.saveData()).then((a) => {
+      a && (e.successMsg && o.success(e.successMsg), e.onSaveSuccess && e.onSaveSuccess(a), f("../" + D));
     }).catch((a) => {
-      a.response && a.response.status === 500 && u();
+      e.onSaveFailure && e.onSaveFailure(a), a.response && a.response.status === 500 && y();
     });
-  }, y = (t) => (e.onDataRefresh && e.onDataRefresh(t), t);
-  return /* @__PURE__ */ o("div", { className: "py-form-container", children: /* @__PURE__ */ n("form", { onKeyDown: (t) => {
-    t.ctrlKey && t.key === "s" && (t.preventDefault(), s && i());
-  }, children: [
-    /* @__PURE__ */ n("div", { className: "py-form-header-container", children: [
-      /* @__PURE__ */ o("div", { children: w(e.title, "edit") }),
-      /* @__PURE__ */ n("div", { className: "py-form-header-button-container", children: [
-        /* @__PURE__ */ o(
-          l,
+  }, b = (t) => (e.onDataRefresh && e.onDataRefresh(t), e.onQueryData ? e.onQueryData(t) : t), S = (t) => {
+    t.ctrlKey && t.key === "s" && (t.preventDefault(), r && !e.saveDisabled && l());
+  }, m = !(r && s) || !!e.saveDisabled;
+  return /* @__PURE__ */ n("div", { className: "py-form-container", children: /* @__PURE__ */ c("form", { onKeyDown: S, children: [
+    /* @__PURE__ */ c("div", { className: "py-form-header-container", children: [
+      /* @__PURE__ */ n("div", { children: q(e.title, "edit") }),
+      /* @__PURE__ */ c("div", { className: "py-form-header-button-container", children: [
+        e.customBtn,
+        /* @__PURE__ */ n(
+          u,
           {
             className: "py-cancel-filled-button",
             onClick: () => window.history.back(),
-            leftSection: /* @__PURE__ */ o(D, { className: "py-button-icon" }),
+            leftSection: /* @__PURE__ */ n(w, { className: "py-button-icon" }),
             children: "Cancel"
           }
         ),
-        /* @__PURE__ */ n(
-          l,
+        /* @__PURE__ */ c(
+          u,
           {
-            disabled: !s,
-            className: s ? "py-filled-button" : "py-disabled-button",
-            onClick: i,
-            leftSection: /* @__PURE__ */ o(p, { className: "py-button-icon" }),
+            disabled: m,
+            className: m ? "py-disabled-button" : "py-filled-button",
+            onClick: l,
+            leftSection: /* @__PURE__ */ n(F, { className: "py-button-icon" }),
             children: [
-              /* @__PURE__ */ o("u", { children: "S" }),
+              /* @__PURE__ */ n("u", { children: "S" }),
               "ave"
             ]
           }
         )
       ] })
     ] }),
-    /* @__PURE__ */ o(
-      v,
+    e.headerContent,
+    /* @__PURE__ */ n(
+      k,
       {
         mode: "edit",
-        id: f,
+        id: v,
         ...e.options,
-        onQueryData: y,
-        onValidChange: d,
-        ref: r,
+        onQueryData: b,
+        onValidChange: h,
+        ref: i,
         children: e.children
       }
     )
   ] }) });
 }
 export {
-  V as EditForm
+  I as EditForm
 };

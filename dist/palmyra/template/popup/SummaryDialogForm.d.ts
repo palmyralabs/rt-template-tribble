@@ -17,6 +17,10 @@ interface IDialogGridFormInput {
         edit?: string;
     };
     idKey?: string;
+    size?: string | number;
+    width?: string | number;
+    height?: string;
+    minWidth?: string;
     dialogHeight?: string;
     dialogWidth?: string;
     dialogMinWidth?: string;
