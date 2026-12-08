@@ -1,6 +1,6 @@
 import { FC, RefObject } from 'react';
 import { IOptions } from '../Types';
-import { ISaveForm } from '@palmyralabs/rt-forms';
+import { ErrorVariant, ISaveForm } from '@palmyralabs/rt-forms';
 interface IFormInput {
     options: IOptions;
     initialData?: any;
@@ -9,6 +9,7 @@ interface IFormInput {
     setValid: (s: any) => void;
     formRef: RefObject<ISaveForm>;
     customDataSection?: any;
+    errorVariant?: ErrorVariant;
 }
-declare function NewForm(props: IFormInput): import("react").JSX.Element;
+declare function NewForm(props: IFormInput): import('react').JSX.Element;
 export { NewForm };

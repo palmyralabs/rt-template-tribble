@@ -1,6 +1,6 @@
 import { IEndPoint, IEndPointOptions, MultiEndPoint } from '@palmyralabs/palmyra-wire';
-import { DataGridPluginOptions, IExportOptions, PalmyraGridOptions } from '@palmyralabs/rt-forms';
-import { IDataGridDefaultControlConfig } from '@palmyralabs/rt-forms-mantine';
+import { DataGridPluginOptions, ErrorVariant, IExportOptions, PalmyraGridOptions } from '@palmyralabs/rt-forms';
+import { GridXExtraProps, IDataGridDefaultControlConfig } from '@palmyralabs/rt-forms-mantine';
 import { FC, JSX, ReactNode } from 'react';
 type ITitle = string | {
     grid?: string;
@@ -30,6 +30,7 @@ interface IFormInput {
     onCancel?: () => void;
 }
 interface IFormEditInput extends IPageInput {
+    errorVariant?: ErrorVariant;
     options?: IOptions;
     id: string;
     children?: any;
@@ -50,6 +51,7 @@ interface IFormEditInput extends IPageInput {
     headerContent?: ReactNode;
 }
 interface IFormNewInput extends IPageInput, IFormInput {
+    errorVariant?: ErrorVariant;
     options?: IOptions;
     children?: any;
     id?: string;
@@ -71,6 +73,7 @@ interface IFormNewInput extends IPageInput, IFormInput {
     headerContent?: ReactNode;
 }
 interface IFormViewInput extends IPageInput, IFormInput {
+    errorVariant?: ErrorVariant;
     options: IOptions;
     id: string;
     children: any;
@@ -85,7 +88,7 @@ interface IFormViewInput extends IPageInput, IFormInput {
     showBackButton?: boolean;
     isEnableEdit?: boolean;
 }
-interface IGridInput {
+interface IGridInput extends Pick<GridXExtraProps, 'paginationPosition' | 'paginationOptions' | 'onFilterEvent' | 'filterStrategy' | 'filterControllerRef' | 'stickyHeader' | 'maxHeight' | 'groupBy' | 'groupCollapsible' | 'defaultCollapsedGroups' | 'aggregations' | 'summaryLabel' | 'columnPinning' | 'rowPinning' | 'loadingOverlay' | 'loader' | 'loadingText' | 'transformResult' | 'transformRequest'> {
     customizer?: PalmyraGridOptions<any>['customizer'];
     quickSearch?: string;
     lsKey?: string;

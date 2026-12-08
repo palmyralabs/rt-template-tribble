@@ -1,6 +1,8 @@
 import { FC, ReactNode } from 'react';
+import { ErrorVariant } from '@palmyralabs/rt-forms';
 import { ISummaryGridInput } from '../Types';
 interface IPopupGridInput extends ISummaryGridInput {
+    errorVariant?: ErrorVariant;
     EditFormlet: FC;
     NewFormlet: FC;
     gridRef?: any;
@@ -20,5 +22,5 @@ interface IPopupGridInput extends ISummaryGridInput {
     onSelectionChange?: (rows: any[]) => void;
     selectionBarContent?: (rows: any[], clear: () => void) => ReactNode;
 }
-declare function SummaryPopupGrid(props: IPopupGridInput): import("react").JSX.Element;
+declare function SummaryPopupGrid(props: IPopupGridInput): import('react').JSX.Element;
 export { SummaryPopupGrid };

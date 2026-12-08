@@ -1,1 +1,1 @@
-export declare const ThemeOrange: () => import("react").JSX.Element;
+export declare const ThemeOrange: () => import('react').JSX.Element;

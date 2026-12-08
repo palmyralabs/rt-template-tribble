@@ -1,6 +1,6 @@
-import { jsx as e, Fragment as m } from "react/jsx-runtime";
 import '../../../assets/GridTemplate.css';import '../../../assets/ThemeBlue.css';/* empty css                           */
-const t = () => /* @__PURE__ */ e(m, {});
-export {
-  t as ThemeBlue
-};
+import { Fragment as e, jsx as t } from "react/jsx-runtime";
+//#region src/palmyra/theme/themePallete/ThemeBlue.tsx
+var n = () => /* @__PURE__ */ t(e, {});
+//#endregion
+export { n as ThemeBlue };

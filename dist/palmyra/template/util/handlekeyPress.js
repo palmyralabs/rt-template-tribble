@@ -1,7 +1,7 @@
-const k = (c, l, a = { ctrl: !0 }) => (t) => {
-  const r = !!a.ctrl == !!t.ctrlKey, s = !!a.alt == !!t.altKey, e = !!a.shift == !!t.shiftKey, o = !!a.meta == !!t.metaKey;
-  r && s && e && o && t.key.toLowerCase() === l.toLowerCase() && (t.preventDefault(), c());
+//#region src/palmyra/template/util/handlekeyPress.ts
+var e = (e, t, n = { ctrl: !0 }) => (r) => {
+	let i = !!n.ctrl == !!r.ctrlKey, a = !!n.alt == !!r.altKey, o = !!n.shift == !!r.shiftKey, s = !!n.meta == !!r.metaKey;
+	i && a && o && s && r.key.toLowerCase() === t.toLowerCase() && (r.preventDefault(), e());
 };
-export {
-  k as handlekeyPress
-};
+//#endregion
+export { e as handlekeyPress };

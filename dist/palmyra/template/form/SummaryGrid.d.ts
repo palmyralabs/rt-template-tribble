@@ -10,5 +10,5 @@ interface IGridInput extends ISummaryGridInput {
     onSelectionChange?: (rows: any[]) => void;
     selectionBarContent?: (rows: any[], clear: () => void) => ReactNode;
 }
-declare function SummaryGrid(props: IGridInput): import("react").JSX.Element;
+declare function SummaryGrid(props: IGridInput): import('react').JSX.Element;
 export { SummaryGrid };

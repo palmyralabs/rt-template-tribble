@@ -1,46 +1,53 @@
-import { jsxs as c, jsx as i } from "react/jsx-runtime";
-import { QuickSearch as m, FilterButton as f, ExportDataButton as h } from "@palmyralabs/rt-forms-mantine";
-import { Button as l } from "@mantine/core";
-import { useEffect as C } from "react";
-import { handlekeyPress as b } from "../util/handlekeyPress.js";
-const k = (t) => t ? Object.values(t).filter((o) => o != null && o !== "").length : 0, x = (t) => t.addVisible !== !1 && (!t.aclCode || !t.aclCheck || t.aclCheck(t.aclCode)), w = (t) => {
-  const { getPluginOptions: o, ...r } = t, e = o ? o() : {};
-  C(() => {
-    const s = b(() => t.setFormData({}), "n", { alt: !0 });
-    return document.addEventListener("keydown", s), () => document.removeEventListener("keydown", s);
-  }, [t.setFormData]);
-  const a = e.exportFormats || r.exportOptions || { csv: "CSV" }, d = x(e), u = e.onNewClick || (() => t.setFormData({})), n = k(e.filters);
-  return /* @__PURE__ */ c("div", { children: [
-    e.filterField,
-    r.quickSearch && /* @__PURE__ */ i(
-      m,
-      {
-        width: "200",
-        queryRef: r.queryRef,
-        columns: r.columns,
-        ...e.quickSearch
-      }
-    ),
-    /* @__PURE__ */ i(f, { ...r }),
-    n > 0 && e.onClearFilters && /* @__PURE__ */ c(l, { variant: "subtle", className: "py-reset-button", onClick: e.onClearFilters, children: [
-      "Clear filters (",
-      n,
-      ")"
-    ] }),
-    /* @__PURE__ */ i(
-      h,
-      {
-        exportOption: a,
-        visible: e.export?.visible,
-        disabled: e.export?.disabled,
-        queryRef: r.queryRef,
-        ...e.export
-      }
-    ),
-    e.customBtn,
-    d && /* @__PURE__ */ i(l, { className: "py-action-button", onClick: u, ...e.add, children: e.addText || "Add" })
-  ] });
+import { handlekeyPress as e } from "../util/handlekeyPress.js";
+import { jsx as t, jsxs as n } from "react/jsx-runtime";
+import { useEffect as r } from "react";
+import { Button as i } from "@mantine/core";
+import { ExportDataButton as a, FilterButton as o, QuickSearch as s } from "@palmyralabs/rt-forms-mantine";
+//#region src/palmyra/template/popup/PopupGridControls.tsx
+var c = (e) => e ? Object.values(e).filter((e) => e != null && e !== "").length : 0, l = (e) => e.addVisible !== !1 && (!e.aclCode || !e.aclCheck || e.aclCheck(e.aclCode)), u = (u) => {
+	let { getPluginOptions: d, ...f } = u, p = d ? d() : {};
+	r(() => {
+		let t = e(() => u.setFormData({}), "n", { alt: !0 });
+		return document.addEventListener("keydown", t), () => document.removeEventListener("keydown", t);
+	}, [u.setFormData]);
+	let m = p.exportFormats || f.exportOptions || { csv: "CSV" }, h = l(p), g = p.onNewClick || (() => u.setFormData({})), _ = c(p.filters);
+	return /* @__PURE__ */ n("div", { children: [
+		p.filterField,
+		f.quickSearch && /* @__PURE__ */ t(s, {
+			width: "200",
+			queryRef: f.queryRef,
+			columns: f.columns,
+			...p.quickSearch
+		}),
+		/* @__PURE__ */ t(o, {
+			...f,
+			getPluginOptions: d
+		}),
+		_ > 0 && p.onClearFilters && /* @__PURE__ */ n(i, {
+			variant: "subtle",
+			className: "py-reset-button",
+			onClick: p.onClearFilters,
+			children: [
+				"Clear filters (",
+				_,
+				")"
+			]
+		}),
+		/* @__PURE__ */ t(a, {
+			exportOption: m,
+			visible: p.export?.visible,
+			disabled: p.export?.disabled,
+			queryRef: f.queryRef,
+			...p.export
+		}),
+		p.customBtn,
+		h && /* @__PURE__ */ t(i, {
+			className: "py-action-button",
+			onClick: g,
+			...p.add,
+			children: p.addText || "Add"
+		})
+	] });
 };
-export {
-  w as PopupGridControls
-};
+//#endregion
+export { u as PopupGridControls };

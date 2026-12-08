@@ -14,6 +14,6 @@ interface DeleteConfirmDialogInput {
     aclCheck?: (code?: string) => boolean;
     className?: string;
 }
-declare function DeleteConfirmDialog(props: DeleteConfirmDialogInput): import("react").JSX.Element;
+declare function DeleteConfirmDialog(props: DeleteConfirmDialogInput): import('react').JSX.Element;
 export { DeleteConfirmDialog };
 export type { DeleteConfirmDialogInput, ContentItem };

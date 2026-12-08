@@ -31,6 +31,6 @@ interface PageHeaderProps {
     workflowIconMap?: Record<string, ReactNode>;
     testId?: string;
 }
-declare const PageHeader: ({ breadcrumbs, title, subTitle, badge, status, topActions, statusInfo, statusExtra, workflowActions, workflowColorMap, workflowIconMap, testId }: PageHeaderProps) => import("react").JSX.Element;
+declare const PageHeader: ({ breadcrumbs, title, subTitle, badge, status, topActions, statusInfo, statusExtra, workflowActions, workflowColorMap, workflowIconMap, testId }: PageHeaderProps) => import('react').JSX.Element;
 export type { PageHeaderProps, Breadcrumb, WorkflowAction, StatusInfo };
 export { PageHeader };

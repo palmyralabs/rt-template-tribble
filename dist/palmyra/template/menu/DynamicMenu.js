@@ -1,9 +1,15 @@
-import { jsx as r } from "react/jsx-runtime";
-import { AsyncTreeMenu as n, SimpleIconProvider as t } from "@palmyralabs/rt-forms";
-import '../../../assets/DynamicMenu.css';const v = (e) => {
-  const { treeStore: o, iconProvider: i } = e;
-  return /* @__PURE__ */ r("div", { style: { width: "100%" }, children: /* @__PURE__ */ r("div", { children: /* @__PURE__ */ r(n, { store: o, iconProvider: i || t }) }) });
+import { jsx as e } from "react/jsx-runtime";
+import { AsyncTreeMenu as t, SimpleIconProvider as n } from "@palmyralabs/rt-forms";
+import '../../../assets/DynamicMenu.css';//#region src/palmyra/template/menu/DynamicMenu.tsx
+var r = (r) => {
+	let { treeStore: i, iconProvider: a } = r;
+	return /* @__PURE__ */ e("div", {
+		style: { width: "100%" },
+		children: /* @__PURE__ */ e("div", { children: /* @__PURE__ */ e(t, {
+			store: i,
+			iconProvider: a || n
+		}) })
+	});
 };
-export {
-  v as default
-};
+//#endregion
+export { r as default };

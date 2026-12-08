@@ -1,32 +1,26 @@
-import { topic as m } from "@palmyralabs/ts-utils";
-const y = "palmyra/api-error", d = (t) => t ? typeof t == "string" ? t : t.body?.message ? String(t.body.message) : t.message && typeof t.message == "string" ? t.message : t.status ? `Request failed (HTTP ${t.status})` : "Request failed" : "Unknown error", h = (t = {}) => {
-  const {
-    notify: c,
-    publishTopic: f = !0,
-    ignoreStatuses: l = [],
-    dedupeMs: g = 3e3,
-    formatMessage: p = d
-  } = t, n = /* @__PURE__ */ new Map();
-  return (R) => (e) => {
-    const s = e?.status ?? e?.response?.status;
-    if (s != null && l.includes(s)) return !1;
-    const r = p(e), o = Date.now(), u = `${s ?? "-"}::${r}`, a = n.get(u);
-    if (a && o - a < g) return !1;
-    n.set(u, o);
-    const i = { status: s, message: r, raw: e };
-    try {
-      c?.(i);
-    } catch {
-    }
-    if (f)
-      try {
-        m.publish(y, i);
-      } catch {
-      }
-    return !1;
-  };
+import { topic as e } from "@palmyralabs/ts-utils";
+//#region src/palmyra/template/util/errorToast.ts
+var t = "palmyra/api-error", n = (e) => e ? typeof e == "string" ? e : e.body?.message ? String(e.body.message) : e.message && typeof e.message == "string" ? e.message : e.status ? `Request failed (HTTP ${e.status})` : "Request failed" : "Unknown error", r = (r = {}) => {
+	let { notify: i, publishTopic: a = !0, ignoreStatuses: o = [], dedupeMs: s = 3e3, formatMessage: c = n } = r, l = /* @__PURE__ */ new Map();
+	return (n) => (n) => {
+		let r = n?.status ?? n?.response?.status;
+		if (r != null && o.includes(r)) return !1;
+		let u = c(n), d = Date.now(), f = `${r ?? "-"}::${u}`, p = l.get(f);
+		if (p && d - p < s) return !1;
+		l.set(f, d);
+		let m = {
+			status: r,
+			message: u,
+			raw: n
+		};
+		try {
+			i?.(m);
+		} catch {}
+		if (a) try {
+			e.publish(t, m);
+		} catch {}
+		return !1;
+	};
 };
-export {
-  y as API_ERROR_TOPIC,
-  h as createErrorHandlerFactory
-};
+//#endregion
+export { t as API_ERROR_TOPIC, r as createErrorHandlerFactory };

@@ -1,26 +1,30 @@
-import { useRef as f, useState as d } from "react";
-const v = (t, c) => {
-  const s = c || f(null), [n, l] = d(!1), o = () => {
-    if (!n)
-      return;
-    s.current.saveData().then((a) => {
-      t.onComplete(a);
-    }).catch(r);
-  }, u = () => {
-    if (!n)
-      return;
-    s.current.saveData().then((a) => {
-      t.onSave(a), s.current.setData({});
-    }).catch(r);
-  }, r = (e) => {
-    t.onFailure(e);
-  };
-  return { doCancel: () => {
-    t.onCancel();
-  }, doSaveNew: u, doSaveClose: o, handleKeyPress: (e) => {
-    e.ctrlKey && e.key === "s" && (e.preventDefault(), o());
-  }, setValid: l, isValid: n, formRef: s };
+import { useRef as e, useState as t } from "react";
+//#region src/palmyra/template/hooks/useSaveForm.tsx
+var n = (n, r) => {
+	let i = r || e(null), [a, o] = t(!1), s = () => {
+		a && i.current.saveData().then((e) => {
+			n.onComplete(e);
+		}).catch(l);
+	}, c = () => {
+		a && i.current.saveData().then((e) => {
+			n.onSave(e), i.current.setData({});
+		}).catch(l);
+	}, l = (e) => {
+		n.onFailure(e);
+	};
+	return {
+		doCancel: () => {
+			n.onCancel();
+		},
+		doSaveNew: c,
+		doSaveClose: s,
+		handleKeyPress: (e) => {
+			e.ctrlKey && e.key === "s" && (e.preventDefault(), s());
+		},
+		setValid: o,
+		isValid: a,
+		formRef: i
+	};
 };
-export {
-  v as useSaveForm
-};
+//#endregion
+export { n as useSaveForm };

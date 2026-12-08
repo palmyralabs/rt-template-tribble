@@ -1,83 +1,88 @@
-import { jsxs as e, Fragment as N, jsx as r } from "react/jsx-runtime";
-import { c as C } from "../../../chunks/index3.js";
-import '../../../assets/PageHeader.css';const b = {
-  approved: "Approve",
-  rejected: "Reject",
-  forwarded: "Forward",
-  "suggest changes": "Suggest Changes",
-  submitted: "Submit"
-}, u = (p) => p ? b[p.toLowerCase()] || p : "", k = ({
-  breadcrumbs: p,
-  title: t,
-  subTitle: i,
-  badge: n,
-  status: g,
-  topActions: h,
-  statusInfo: a,
-  statusExtra: s,
-  workflowActions: d,
-  workflowColorMap: m = {},
-  workflowIconMap: o = {},
-  testId: y
-}) => {
-  const v = a?.text || s || d && d.length > 0;
-  return /* @__PURE__ */ e(N, { children: [
-    /* @__PURE__ */ e("div", { className: "py-page-header", children: [
-      /* @__PURE__ */ e("div", { className: "py-page-header-main", children: [
-        p && p.length > 0 && /* @__PURE__ */ r("div", { className: "py-page-header-breadcrumbs", children: p.map((l, c) => /* @__PURE__ */ e("span", { className: "py-page-header-crumb-wrap", children: [
-          c > 0 && /* @__PURE__ */ r(C, { size: 11 }),
-          /* @__PURE__ */ r(
-            "span",
-            {
-              onClick: l.onClick,
-              className: l.onClick ? "py-page-header-crumb-link" : c === p.length - 1 ? "py-page-header-crumb-current" : "py-page-header-crumb",
-              children: l.label
-            }
-          )
-        ] }, c)) }),
-        /* @__PURE__ */ e("div", { className: "py-page-header-title-row", "data-testid": y, children: [
-          /* @__PURE__ */ r("h1", { className: "py-page-header-title", children: t }),
-          n,
-          g
-        ] }),
-        i && /* @__PURE__ */ r("p", { className: "py-page-header-subtitle", children: i })
-      ] }),
-      h && /* @__PURE__ */ r("div", { className: "py-page-header-actions", children: h })
-    ] }),
-    v && /* @__PURE__ */ e("div", { className: "py-page-header-statusbar", children: [
-      /* @__PURE__ */ e("div", { className: "py-page-header-status-group", children: [
-        a?.text && /* @__PURE__ */ e("div", { className: `py-page-header-status ${a.bgColor || ""}`, children: [
-          a.icon,
-          /* @__PURE__ */ e("div", { children: [
-            /* @__PURE__ */ r("p", { className: `py-page-header-status-label ${a.color || ""}`, children: a.label ?? "Approval Status" }),
-            /* @__PURE__ */ e("p", { className: "py-page-header-status-text", children: [
-              a.text,
-              a.suffix !== void 0 ? ` ${a.suffix}` : " for approval"
-            ] })
-          ] }),
-          /* @__PURE__ */ r("div", { className: `py-page-header-status-dot ${a.dotColor || ""}` })
-        ] }),
-        s && /* @__PURE__ */ r("div", { className: `py-page-header-status-extra ${a?.text ? "py-page-header-status-extra-sep" : ""}`, children: s })
-      ] }),
-      d && d.length > 0 && /* @__PURE__ */ e("div", { className: "py-workflow-actions", children: [
-        /* @__PURE__ */ r("span", { className: "py-workflow-actions-label", children: "Actions" }),
-        /* @__PURE__ */ r("div", { className: "py-workflow-actions-divider" }),
-        d.map((l) => /* @__PURE__ */ e(
-          "button",
-          {
-            onClick: l.onClick,
-            className: `py-workflow-action-btn ${m[l.name?.toLowerCase()] || ""}`,
-            children: [
-              o[l.name?.toLowerCase()],
-              u(l.name)
-            ]
-          },
-          l.id
-        ))
-      ] })
-    ] })
-  ] });
+import { n as e } from "../../../chunks/fi.js";
+import { Fragment as t, jsx as n, jsxs as r } from "react/jsx-runtime";
+import '../../../assets/PageHeader.css';//#region src/palmyra/template/pageHeader/PageHeader.tsx
+var i = {
+	approved: "Approve",
+	rejected: "Reject",
+	forwarded: "Forward",
+	"suggest changes": "Suggest Changes",
+	submitted: "Submit"
+}, a = (e) => e ? i[e.toLowerCase()] || e : "", o = ({ breadcrumbs: i, title: o, subTitle: s, badge: c, status: l, topActions: u, statusInfo: d, statusExtra: f, workflowActions: p, workflowColorMap: m = {}, workflowIconMap: h = {}, testId: g }) => {
+	let _ = d?.text || f || p && p.length > 0;
+	return /* @__PURE__ */ r(t, { children: [/* @__PURE__ */ r("div", {
+		className: "py-page-header",
+		children: [/* @__PURE__ */ r("div", {
+			className: "py-page-header-main",
+			children: [
+				i && i.length > 0 && /* @__PURE__ */ n("div", {
+					className: "py-page-header-breadcrumbs",
+					children: i.map((t, a) => /* @__PURE__ */ r("span", {
+						className: "py-page-header-crumb-wrap",
+						children: [a > 0 && /* @__PURE__ */ n(e, { size: 11 }), /* @__PURE__ */ n("span", {
+							onClick: t.onClick,
+							className: t.onClick ? "py-page-header-crumb-link" : a === i.length - 1 ? "py-page-header-crumb-current" : "py-page-header-crumb",
+							children: t.label
+						})]
+					}, a))
+				}),
+				/* @__PURE__ */ r("div", {
+					className: "py-page-header-title-row",
+					"data-testid": g,
+					children: [
+						/* @__PURE__ */ n("h1", {
+							className: "py-page-header-title",
+							children: o
+						}),
+						c,
+						l
+					]
+				}),
+				s && /* @__PURE__ */ n("p", {
+					className: "py-page-header-subtitle",
+					children: s
+				})
+			]
+		}), u && /* @__PURE__ */ n("div", {
+			className: "py-page-header-actions",
+			children: u
+		})]
+	}), _ && /* @__PURE__ */ r("div", {
+		className: "py-page-header-statusbar",
+		children: [/* @__PURE__ */ r("div", {
+			className: "py-page-header-status-group",
+			children: [d?.text && /* @__PURE__ */ r("div", {
+				className: `py-page-header-status ${d.bgColor || ""}`,
+				children: [
+					d.icon,
+					/* @__PURE__ */ r("div", { children: [/* @__PURE__ */ n("p", {
+						className: `py-page-header-status-label ${d.color || ""}`,
+						children: d.label ?? "Approval Status"
+					}), /* @__PURE__ */ r("p", {
+						className: "py-page-header-status-text",
+						children: [d.text, d.suffix === void 0 ? " for approval" : ` ${d.suffix}`]
+					})] }),
+					/* @__PURE__ */ n("div", { className: `py-page-header-status-dot ${d.dotColor || ""}` })
+				]
+			}), f && /* @__PURE__ */ n("div", {
+				className: `py-page-header-status-extra ${d?.text ? "py-page-header-status-extra-sep" : ""}`,
+				children: f
+			})]
+		}), p && p.length > 0 && /* @__PURE__ */ r("div", {
+			className: "py-workflow-actions",
+			children: [
+				/* @__PURE__ */ n("span", {
+					className: "py-workflow-actions-label",
+					children: "Actions"
+				}),
+				/* @__PURE__ */ n("div", { className: "py-workflow-actions-divider" }),
+				p.map((e) => /* @__PURE__ */ r("button", {
+					onClick: e.onClick,
+					className: `py-workflow-action-btn ${m[e.name?.toLowerCase()] || ""}`,
+					children: [h[e.name?.toLowerCase()], a(e.name)]
+				}, e.id))
+			]
+		})]
+	})] });
 };
-export {
-  k as PageHeader
-};
+//#endregion
+export { o as PageHeader };

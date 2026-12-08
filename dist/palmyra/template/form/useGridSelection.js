@@ -1,74 +1,77 @@
-import { jsx as i } from "react/jsx-runtime";
-import { useState as b, useRef as k, useEffect as w } from "react";
-import { Checkbox as S } from "@mantine/core";
-import { getFilteredRowModel as x } from "@tanstack/react-table";
-const z = (h) => {
-  const { selectable: l, idKey: a, dataRef: R, onSelectionChange: d } = h, [c, u] = b({}), n = k({}), f = !!l, g = l === "multi" || l === !0, p = (t) => {
-    u((r) => {
-      const e = typeof t == "function" ? t(r) : t;
-      return Object.keys(e).forEach((o) => {
-        if (e[o]) {
-          const s = (R.current || []).find((C) => String(C[a]) === o);
-          s && (n.current[o] = s);
-        }
-      }), Object.keys(n.current).forEach((o) => {
-        e[o] || delete n.current[o];
-      }), e;
-    });
-  }, m = Object.keys(c).filter((t) => c[t]).map((t) => n.current[t]).filter(Boolean);
-  return w(() => {
-    f && d && d(m);
-  }, [c]), { enabled: f, getTableOptions: () => ({
-    state: { rowSelection: c },
-    enableRowSelection: !0,
-    enableMultiRowSelection: g,
-    onRowSelectionChange: p,
-    getRowId: (t) => String(t[a]),
-    getFilteredRowModel: x(),
-    debug: !1
-  }), preProcessColumns: (t) => {
-    const r = {
-      id: "select",
-      header: g ? ({ table: e }) => {
-        const o = (() => {
-          try {
-            return e.getIsAllRowsSelected();
-          } catch {
-            return !1;
-          }
-        })(), s = (() => {
-          try {
-            return e.getIsSomeRowsSelected();
-          } catch {
-            return !1;
-          }
-        })();
-        return /* @__PURE__ */ i(
-          S,
-          {
-            size: "xs",
-            checked: o,
-            indeterminate: s,
-            onChange: e.getToggleAllRowsSelectedHandler()
-          }
-        );
-      } : () => null,
-      cell: ({ row: e }) => /* @__PURE__ */ i("div", { onClick: (o) => o.stopPropagation(), children: /* @__PURE__ */ i(
-        S,
-        {
-          size: "xs",
-          checked: e.getIsSelected(),
-          disabled: !e.getCanSelect(),
-          indeterminate: e.getIsSomeSelected(),
-          onChange: e.getToggleSelectedHandler()
-        }
-      ) })
-    };
-    t.unshift(r);
-  }, selectedRows: m, clear: () => {
-    u({}), n.current = {};
-  } };
+import { jsx as e } from "react/jsx-runtime";
+import { useEffect as t, useRef as n, useState as r } from "react";
+import { Checkbox as i } from "@mantine/core";
+import { getFilteredRowModel as a } from "@tanstack/react-table";
+//#region src/palmyra/template/form/useGridSelection.tsx
+var o = (o) => {
+	let { selectable: s, idKey: c, dataRef: l, onSelectionChange: u } = o, [d, f] = r({}), p = n({}), m = !!s, h = s === "multi" || s === !0, g = (e) => {
+		f((t) => {
+			let n = typeof e == "function" ? e(t) : e;
+			return Object.keys(n).forEach((e) => {
+				if (n[e]) {
+					let t = (l.current || []).find((t) => String(t[c]) === e);
+					t && (p.current[e] = t);
+				}
+			}), Object.keys(p.current).forEach((e) => {
+				n[e] || delete p.current[e];
+			}), n;
+		});
+	}, _ = Object.keys(d).filter((e) => d[e]).map((e) => p.current[e]).filter(Boolean);
+	return t(() => {
+		m && u && u(_);
+	}, [d]), {
+		enabled: m,
+		getTableOptions: () => ({
+			state: { rowSelection: d },
+			enableRowSelection: !0,
+			enableMultiRowSelection: h,
+			onRowSelectionChange: g,
+			getRowId: (e) => String(e[c]),
+			getFilteredRowModel: a(),
+			debug: !1
+		}),
+		preProcessColumns: (t) => {
+			let n = {
+				id: "select",
+				header: h ? ({ table: t }) => {
+					let n = (() => {
+						try {
+							return t.getIsAllRowsSelected();
+						} catch {
+							return !1;
+						}
+					})(), r = (() => {
+						try {
+							return t.getIsSomeRowsSelected();
+						} catch {
+							return !1;
+						}
+					})();
+					return /* @__PURE__ */ e(i, {
+						size: "xs",
+						checked: n,
+						indeterminate: r,
+						onChange: t.getToggleAllRowsSelectedHandler()
+					});
+				} : () => null,
+				cell: ({ row: t }) => /* @__PURE__ */ e("div", {
+					onClick: (e) => e.stopPropagation(),
+					children: /* @__PURE__ */ e(i, {
+						size: "xs",
+						checked: t.getIsSelected(),
+						disabled: !t.getCanSelect(),
+						indeterminate: t.getIsSomeSelected(),
+						onChange: t.getToggleSelectedHandler()
+					})
+				})
+			};
+			t.unshift(n);
+		},
+		selectedRows: _,
+		clear: () => {
+			f({}), p.current = {};
+		}
+	};
 };
-export {
-  z as useGridSelection
-};
+//#endregion
+export { o as useGridSelection };

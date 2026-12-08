@@ -1,76 +1,72 @@
-import { jsx as n, jsxs as s } from "react/jsx-runtime";
-import { useState as w, useRef as C } from "react";
-import { useNavigate as k } from "react-router-dom";
-import { toast as r } from "react-toastify";
-import { PalmyraNewForm as F } from "@palmyralabs/rt-forms";
-import { Button as f } from "@mantine/core";
-import { I as R } from "../../../chunks/index2.js";
-import { F as x } from "../../../chunks/index.js";
-import { getTitle as T } from "../util/TitleUtil.js";
-function O(e) {
-  const h = k(), [o, v] = w(!1), i = e.formRef ? e.formRef : C(null), D = e.initialData || {}, y = e.pageName, c = e.errorText, l = e.aclCode && e.aclCheck ? e.aclCheck(e.aclCode) : !0, g = () => {
-    r.error("Something went wrong Please try again later.. ");
-  }, b = () => {
-    c ? r.error(c) : r.error("Data Already Exit");
-  }, N = (a, t) => {
-    const d = { ...a?.current?.getData() || {}, ...t || {} };
-    return a.current?.setData(d), d;
-  }, m = () => {
-    if (!l) {
-      r.error("You do not have permission to perform this action");
-      return;
-    }
-    e.customRequestData && N(i, e.customRequestData), (e.saveOverride ? e.saveOverride(i.current?.getData()) : i.current.saveData()).then(async (t) => {
-      if (t)
-        return e.successMsg && r.success(e.successMsg), e.onSaveSuccess && await e.onSaveSuccess(t), h("../" + y);
-    }).catch((t) => {
-      e.onSaveFailure && e.onSaveFailure(t), t.response && t.response.status === 400 ? b() : t.response && t.response.status === 500 && g();
-    });
-  }, S = (a) => {
-    a.ctrlKey && a.key === "s" && (a.preventDefault(), o && !e.saveDisabled && m());
-  }, u = !(o && l) || !!e.saveDisabled;
-  return /* @__PURE__ */ n("div", { className: "py-form-container", children: /* @__PURE__ */ s("form", { onKeyDown: S, children: [
-    /* @__PURE__ */ s("div", { className: "py-form-header-container", children: [
-      /* @__PURE__ */ n("div", { children: T(e.title, "new") }),
-      /* @__PURE__ */ s("div", { className: "py-form-header-button-container", children: [
-        e.customBtn,
-        /* @__PURE__ */ n(
-          f,
-          {
-            className: "py-cancel-filled-button",
-            onClick: () => window.history.back(),
-            leftSection: /* @__PURE__ */ n(R, { className: "py-button-icon" }),
-            children: "Cancel"
-          }
-        ),
-        /* @__PURE__ */ s(
-          f,
-          {
-            disabled: u,
-            className: u ? "py-disabled-button" : "py-filled-button",
-            onClick: m,
-            leftSection: /* @__PURE__ */ n(x, { className: "py-button-icon" }),
-            children: [
-              /* @__PURE__ */ n("u", { children: "S" }),
-              "ave"
-            ]
-          }
-        )
-      ] })
-    ] }),
-    e.headerContent,
-    /* @__PURE__ */ n(
-      F,
-      {
-        onValidChange: v,
-        ...e.options,
-        ref: i,
-        initialData: D,
-        children: e.children
-      }
-    )
-  ] }) });
+import { getTitle as e } from "../util/TitleUtil.js";
+import { n as t } from "../../../chunks/io.js";
+import { t as n } from "../../../chunks/fa.js";
+import { jsx as r, jsxs as i } from "react/jsx-runtime";
+import { useRef as a, useState as o } from "react";
+import { Button as s } from "@mantine/core";
+import { useNavigate as c } from "react-router-dom";
+import { PalmyraNewForm as l } from "@palmyralabs/rt-forms";
+import { toast as u } from "react-toastify";
+//#region src/palmyra/template/form/NewForm.tsx
+function d(d) {
+	let f = c(), [p, m] = o(!1), h = d.formRef ? d.formRef : a(null), g = d.initialData || {}, _ = d.pageName, v = d.errorText, y = !d.aclCode || !d.aclCheck || d.aclCheck(d.aclCode), b = () => {
+		u.error("Something went wrong Please try again later.. ");
+	}, x = () => {
+		v ? u.error(v) : u.error("Data Already Exit");
+	}, S = (e, t) => {
+		let n = {
+			...e?.current?.getData() || {},
+			...t || {}
+		};
+		return e.current?.setData(n), n;
+	}, C = () => {
+		y ? (d.customRequestData && S(h, d.customRequestData), (d.saveOverride ? d.saveOverride(h.current?.getData()) : h.current.saveData()).then(async (e) => {
+			if (e) return d.successMsg && u.success(d.successMsg), d.onSaveSuccess && await d.onSaveSuccess(e), f("../" + _);
+		}).catch((e) => {
+			d.onSaveFailure && d.onSaveFailure(e), e.response && e.response.status === 400 ? x() : e.response && e.response.status === 500 && b();
+		})) : u.error("You do not have permission to perform this action");
+	}, w = (e) => {
+		e.ctrlKey && e.key === "s" && (e.preventDefault(), p && !d.saveDisabled && C());
+	}, T = !(p && y) || !!d.saveDisabled;
+	return /* @__PURE__ */ r("div", {
+		className: "py-form-container",
+		children: /* @__PURE__ */ i("form", {
+			onKeyDown: w,
+			children: [
+				/* @__PURE__ */ i("div", {
+					className: "py-form-header-container",
+					children: [/* @__PURE__ */ r("div", { children: e(d.title, "new") }), /* @__PURE__ */ i("div", {
+						className: "py-form-header-button-container",
+						children: [
+							d.customBtn,
+							/* @__PURE__ */ r(s, {
+								className: "py-cancel-filled-button",
+								onClick: () => window.history.back(),
+								leftSection: /* @__PURE__ */ r(t, { className: "py-button-icon" }),
+								children: "Cancel"
+							}),
+							/* @__PURE__ */ i(s, {
+								disabled: T,
+								className: T ? "py-disabled-button" : "py-filled-button",
+								onClick: C,
+								leftSection: /* @__PURE__ */ r(n, { className: "py-button-icon" }),
+								children: [/* @__PURE__ */ r("u", { children: "S" }), "ave"]
+							})
+						]
+					})]
+				}),
+				d.headerContent,
+				/* @__PURE__ */ r(l, {
+					onValidChange: m,
+					...d.options,
+					errorVariant: d.errorVariant,
+					ref: h,
+					initialData: g,
+					children: d.children
+				})
+			]
+		})
+	});
 }
-export {
-  O as NewForm
-};
+//#endregion
+export { d as NewForm };

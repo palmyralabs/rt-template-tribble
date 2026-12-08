@@ -1,129 +1,98 @@
-import { jsx as t, jsxs as a, Fragment as H } from "react/jsx-runtime";
-import { Drawer as L, Button as d } from "@mantine/core";
-import { forwardRef as B, useState as P, useRef as y, useImperativeHandle as Q } from "react";
-import { I as _ } from "../../../chunks/index2.js";
-import { M as s } from "../../../chunks/index4.js";
-import { useSaveForm as q } from "../hooks/useSaveForm.js";
-import { getTitle as w } from "../util/TitleUtil.js";
-import { EditForm as A } from "./EditForm.js";
-import { NewForm as G } from "./NewForm.js";
-const ne = B((e, C) => {
-  const c = e.idKey || "id", N = e.dialogWidth || e.width, m = e.dialogHeight || e.height, u = e.dialogMinWidth || e.minWidth, F = e.size || N || "600px", [n, l] = P(void 0), g = y(0), f = e.gridRef, D = C || y(null);
-  Q(D, () => ({ setData: l }), [f]);
-  const r = () => {
-    l(void 0);
-  }, R = (i) => {
-    l(void 0), E(), e.onSaveSuccess?.(i);
-  }, E = () => {
-    g.current += 1, f.current.refresh();
-  }, M = (i) => (r(), !1), x = (i) => {
-    e.onSaveFailure?.(i);
-  }, k = (i) => {
-    e.onSaveSuccess?.(i);
-  }, {
-    doCancel: I,
-    doSaveClose: h,
-    doSaveNew: O,
-    handleKeyPress: v,
-    setValid: S,
-    isValid: o,
-    formRef: b
-  } = q({ onCancel: r, onComplete: R, onFailure: x, onSave: k }), T = n != null, W = e.EditFormlet, z = e.NewFormlet, K = n?.[c] ? w(e.title, "edit") : w(e.title, "new"), V = e.customDataSection?.new || "", j = e.customDataSection?.edit || "";
-  return /* @__PURE__ */ t(
-    L,
-    {
-      position: "right",
-      opened: T,
-      onClose: r,
-      title: K,
-      size: F,
-      styles: {
-        content: u ? { minWidth: u } : void 0,
-        body: m ? { height: m, overflow: "auto" } : void 0
-      },
-      children: /* @__PURE__ */ a("div", { className: "py-drawer-content-container", children: [
-        n?.[c] ? /* @__PURE__ */ t(
-          A,
-          {
-            setValid: S,
-            formRef: b,
-            onQueryFailure: M,
-            handleKeyPress: v,
-            options: e.options,
-            customDataSection: j,
-            ...e.options,
-            id: n?.[c],
-            FORMLET: W
-          }
-        ) : /* @__PURE__ */ t(
-          G,
-          {
-            setValid: S,
-            formRef: b,
-            customDataSection: V,
-            handleKeyPress: v,
-            options: e.options,
-            ...e.options,
-            initialData: n,
-            FORMLET: z
-          }
-        ),
-        /* @__PURE__ */ a("div", { className: "py-drawer-form-btn-container", children: [
-          /* @__PURE__ */ t("div", { children: /* @__PURE__ */ t(
-            d,
-            {
-              className: "py-cancel-filled-button",
-              onClick: I,
-              tabIndex: -1,
-              leftSection: /* @__PURE__ */ t(_, { className: "py-button-icon" }),
-              children: "Cancel"
-            }
-          ) }),
-          !n?.[c] && e.enableSaveVariants ? /* @__PURE__ */ a(H, { children: [
-            /* @__PURE__ */ t("div", { children: /* @__PURE__ */ a(
-              d,
-              {
-                disabled: !o,
-                className: o ? "py-filled-button" : "py-disabled-button",
-                onClick: O,
-                leftSection: /* @__PURE__ */ t(s, { className: "py-button-icon" }),
-                children: [
-                  /* @__PURE__ */ t("u", { children: "S" }),
-                  "ave & New"
-                ]
-              }
-            ) }),
-            /* @__PURE__ */ t("div", { children: /* @__PURE__ */ a(
-              d,
-              {
-                disabled: !o,
-                className: o ? "py-filled-button" : "py-disabled-button",
-                onClick: h,
-                leftSection: /* @__PURE__ */ t(s, { className: "py-button-icon" }),
-                children: [
-                  /* @__PURE__ */ t("u", { children: "S" }),
-                  "ave & Close"
-                ]
-              }
-            ) })
-          ] }) : /* @__PURE__ */ t("div", { children: /* @__PURE__ */ a(
-            d,
-            {
-              disabled: !o,
-              className: o ? "py-filled-button" : "py-disabled-button",
-              onClick: h,
-              leftSection: /* @__PURE__ */ t(s, { className: "py-button-icon" }),
-              children: [
-                /* @__PURE__ */ t("u", { children: "S" }),
-                "ave"
-              ]
-            }
-          ) })
-        ] })
-      ] })
-    }
-  );
+import { getTitle as e } from "../util/TitleUtil.js";
+import { n as t } from "../../../chunks/io.js";
+import { t as n } from "../../../chunks/md.js";
+import { useSaveForm as r } from "../hooks/useSaveForm.js";
+import { EditForm as i } from "./EditForm.js";
+import { NewForm as a } from "./NewForm.js";
+import { Fragment as o, jsx as s, jsxs as c } from "react/jsx-runtime";
+import { forwardRef as l, useImperativeHandle as u, useRef as d, useState as f } from "react";
+import { Button as p, Drawer as m } from "@mantine/core";
+//#region src/palmyra/template/popup/SummaryDrawerForm.tsx
+var h = l((l, h) => {
+	let g = l.idKey || "id", _ = l.dialogWidth || l.width, v = l.dialogHeight || l.height, y = l.dialogMinWidth || l.minWidth, b = l.size || _ || "600px", [x, S] = f(void 0), C = d(0), w = l.gridRef, T = h || d(null);
+	u(T, () => ({ setData: S }), [w]);
+	let E = () => {
+		S(void 0);
+	}, D = (e) => {
+		S(void 0), O(), l.onSaveSuccess?.(e);
+	}, O = () => {
+		C.current += 1, w.current.refresh();
+	}, k = (e) => (E(), !1), { doCancel: A, doSaveClose: j, doSaveNew: M, handleKeyPress: N, setValid: P, isValid: F, formRef: I } = r({
+		onCancel: E,
+		onComplete: D,
+		onFailure: (e) => {
+			l.onSaveFailure?.(e);
+		},
+		onSave: (e) => {
+			l.onSaveSuccess?.(e);
+		}
+	}), L = x != null, R = l.EditFormlet, z = l.NewFormlet, B = x?.[g] ? e(l.title, "edit") : e(l.title, "new"), V = l.customDataSection?.new || "", H = l.customDataSection?.edit || "";
+	return /* @__PURE__ */ s(m, {
+		position: "right",
+		opened: L,
+		onClose: E,
+		title: B,
+		size: b,
+		styles: {
+			content: y ? { minWidth: y } : void 0,
+			body: v ? {
+				height: v,
+				overflow: "auto"
+			} : void 0
+		},
+		children: /* @__PURE__ */ c("div", {
+			className: "py-drawer-content-container",
+			children: [x?.[g] ? /* @__PURE__ */ s(i, {
+				setValid: P,
+				formRef: I,
+				onQueryFailure: k,
+				handleKeyPress: N,
+				options: l.options,
+				customDataSection: H,
+				errorVariant: l.errorVariant,
+				...l.options,
+				id: x?.[g],
+				FORMLET: R
+			}) : /* @__PURE__ */ s(a, {
+				setValid: P,
+				formRef: I,
+				customDataSection: V,
+				handleKeyPress: N,
+				options: l.options,
+				errorVariant: l.errorVariant,
+				...l.options,
+				initialData: x,
+				FORMLET: z
+			}), /* @__PURE__ */ c("div", {
+				className: "py-drawer-form-btn-container",
+				children: [/* @__PURE__ */ s("div", { children: /* @__PURE__ */ s(p, {
+					className: "py-cancel-filled-button",
+					onClick: A,
+					tabIndex: -1,
+					leftSection: /* @__PURE__ */ s(t, { className: "py-button-icon" }),
+					children: "Cancel"
+				}) }), !x?.[g] && l.enableSaveVariants ? /* @__PURE__ */ c(o, { children: [/* @__PURE__ */ s("div", { children: /* @__PURE__ */ c(p, {
+					disabled: !F,
+					className: F ? "py-filled-button" : "py-disabled-button",
+					onClick: M,
+					leftSection: /* @__PURE__ */ s(n, { className: "py-button-icon" }),
+					children: [/* @__PURE__ */ s("u", { children: "S" }), "ave & New"]
+				}) }), /* @__PURE__ */ s("div", { children: /* @__PURE__ */ c(p, {
+					disabled: !F,
+					className: F ? "py-filled-button" : "py-disabled-button",
+					onClick: j,
+					leftSection: /* @__PURE__ */ s(n, { className: "py-button-icon" }),
+					children: [/* @__PURE__ */ s("u", { children: "S" }), "ave & Close"]
+				}) })] }) : /* @__PURE__ */ s("div", { children: /* @__PURE__ */ c(p, {
+					disabled: !F,
+					className: F ? "py-filled-button" : "py-disabled-button",
+					onClick: j,
+					leftSection: /* @__PURE__ */ s(n, { className: "py-button-icon" }),
+					children: [/* @__PURE__ */ s("u", { children: "S" }), "ave"]
+				}) })]
+			})]
+		})
+	});
 });
-export {
-  ne as SummaryDrawerForm
-};
+//#endregion
+export { h as SummaryDrawerForm };

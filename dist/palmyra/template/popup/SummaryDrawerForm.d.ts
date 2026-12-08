@@ -1,3 +1,4 @@
+import { ErrorVariant } from '@palmyralabs/rt-forms';
 import { FC } from 'react';
 import { IOptions } from '../Types';
 interface IDialogGridFormInput {
@@ -21,6 +22,7 @@ interface IDialogGridFormInput {
         new?: any;
         edit?: any;
     };
+    errorVariant?: ErrorVariant;
 }
 interface IDrawerForm {
     setData: (d: any) => void;

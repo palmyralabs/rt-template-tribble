@@ -1,7 +1,6 @@
-const e = (r, t) => {
-  if (r)
-    return typeof r == "string" ? r : t ? r[t] : r.grid || r.view || r.edit || r.new;
+//#region src/palmyra/template/util/TitleUtil.ts
+var e = (e, t) => {
+	if (e) return typeof e == "string" ? e : t ? e[t] : e.grid || e.view || e.edit || e.new;
 };
-export {
-  e as getTitle
-};
+//#endregion
+export { e as getTitle };

@@ -1,40 +1,20 @@
-import { AlertDialog as m, PyDialogRoot as e, showDialog as t } from "./palmyra/template/widgets/AlertDialog.js";
-import { SummaryGrid as f } from "./palmyra/template/form/SummaryGrid.js";
-import { SummaryGridControls as i } from "./palmyra/template/form/SummaryGridControls.js";
+import { AlertDialog as e, PyDialogRoot as t, showDialog as n } from "./palmyra/template/widgets/AlertDialog.js";
+import { SummaryGridControls as r } from "./palmyra/template/form/SummaryGridControls.js";
+import { getTitle as i } from "./palmyra/template/util/TitleUtil.js";
+import { SummaryGrid as a } from "./palmyra/template/form/SummaryGrid.js";
+import { SummaryDialogForm as o } from "./palmyra/template/popup/SummaryDialogForm.js";
+import { SummaryDrawerForm as s } from "./palmyra/template/popup/SummaryDrawerForm.js";
+import { PopupGridControls as c } from "./palmyra/template/popup/PopupGridControls.js";
 import { SummaryPopupGrid as l } from "./palmyra/template/popup/SummaryPopupGrid.js";
-import { PopupGridControls as g } from "./palmyra/template/popup/PopupGridControls.js";
-import { NewForm as d } from "./palmyra/template/form/NewForm.js";
-import { EditForm as y } from "./palmyra/template/form/EditForm.js";
-import { ViewForm as S } from "./palmyra/template/form/ViewForm.js";
-import { SaveForm as P } from "./palmyra/template/form/SaveForm.js";
-import { PageHeader as G } from "./palmyra/template/pageHeader/PageHeader.js";
-import { DeleteConfirmDialog as c } from "./palmyra/template/dialog/DeleteConfirmDialog.js";
-import { SummaryDialogForm as N } from "./palmyra/template/popup/SummaryDialogForm.js";
-import { SummaryDrawerForm as v } from "./palmyra/template/popup/SummaryDrawerForm.js";
-import { DialogNewForm as H } from "./palmyra/template/dialogForm/DialogNewForm.js";
-import { DialogEditForm as M } from "./palmyra/template/dialogForm/DialogEditForm.js";
-import { default as T } from "./palmyra/template/menu/DynamicMenu.js";
-import { ProfileIcon as b } from "./palmyra/template/menu/ProfileIcon.js";
-import { getTitle as k } from "./palmyra/template/util/TitleUtil.js";
-export {
-  m as AlertDialog,
-  c as DeleteConfirmDialog,
-  M as DialogEditForm,
-  H as DialogNewForm,
-  T as DynamicMenu,
-  y as EditForm,
-  d as NewForm,
-  G as PageHeader,
-  g as PopupGridControls,
-  b as ProfileIcon,
-  e as PyDialogRoot,
-  P as SaveForm,
-  N as SummaryDialogForm,
-  v as SummaryDrawerForm,
-  f as SummaryGrid,
-  i as SummaryGridControls,
-  l as SummaryPopupGrid,
-  S as ViewForm,
-  k as getTitle,
-  t as showDialog
-};
+import { NewForm as u } from "./palmyra/template/form/NewForm.js";
+import { EditForm as d } from "./palmyra/template/form/EditForm.js";
+import { t as f } from "./chunks/ViewForm.js";
+import { SaveForm as p } from "./palmyra/template/form/SaveForm.js";
+import { PageHeader as m } from "./palmyra/template/pageHeader/PageHeader.js";
+import { DeleteConfirmDialog as h } from "./palmyra/template/dialog/DeleteConfirmDialog.js";
+import { DialogNewForm as g } from "./palmyra/template/dialogForm/DialogNewForm.js";
+import { DialogEditForm as _ } from "./palmyra/template/dialogForm/DialogEditForm.js";
+import v from "./palmyra/template/menu/DynamicMenu.js";
+import { ProfileIcon as y } from "./palmyra/template/menu/ProfileIcon.js";
+import "./palmyra/template/index.js";
+export { e as AlertDialog, h as DeleteConfirmDialog, _ as DialogEditForm, g as DialogNewForm, v as DynamicMenu, d as EditForm, u as NewForm, m as PageHeader, c as PopupGridControls, y as ProfileIcon, t as PyDialogRoot, p as SaveForm, o as SummaryDialogForm, s as SummaryDrawerForm, a as SummaryGrid, r as SummaryGridControls, l as SummaryPopupGrid, f as ViewForm, i as getTitle, n as showDialog };

@@ -1,24 +1,22 @@
-import { jsxs as c, jsx as t } from "react/jsx-runtime";
-import { useContext as d } from "react";
-import { StoreFactoryContext as l, PalmyraEditForm as s } from "@palmyralabs/rt-forms";
-function F(o) {
-  const e = d(l), r = o.id, { handleKeyPress: n, setValid: i, formRef: a } = o, m = o.FORMLET;
-  return /* @__PURE__ */ c("form", { onKeyDown: n, children: [
-    o.customDataSection,
-    /* @__PURE__ */ t(
-      s,
-      {
-        onValidChange: i,
-        ref: a,
-        storeFactory: e,
-        ...o.options,
-        id: r,
-        onQueryFailure: o.onQueryFailure,
-        children: /* @__PURE__ */ t(m, {})
-      }
-    )
-  ] });
+import { jsx as e, jsxs as t } from "react/jsx-runtime";
+import { useContext as n } from "react";
+import { PalmyraEditForm as r, StoreFactoryContext as i } from "@palmyralabs/rt-forms";
+//#region src/palmyra/template/popup/EditForm.tsx
+function a(a) {
+	let o = n(i), s = a.id, { handleKeyPress: c, setValid: l, formRef: u } = a, d = a.FORMLET;
+	return /* @__PURE__ */ t("form", {
+		onKeyDown: c,
+		children: [a.customDataSection, /* @__PURE__ */ e(r, {
+			onValidChange: l,
+			ref: u,
+			storeFactory: o,
+			...a.options,
+			id: s,
+			errorVariant: a.errorVariant,
+			onQueryFailure: a.onQueryFailure,
+			children: /* @__PURE__ */ e(d, {})
+		})]
+	});
 }
-export {
-  F as EditForm
-};
+//#endregion
+export { a as EditForm };

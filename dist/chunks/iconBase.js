@@ -1,105 +1,108 @@
-import i from "react";
-var y = {
-  color: void 0,
-  size: void 0,
-  className: void 0,
-  style: void 0,
-  attr: void 0
-}, f = i.createContext && /* @__PURE__ */ i.createContext(y), g = ["attr", "size", "title"];
-function O(e, r) {
-  if (e == null) return {};
-  var t, n, o = d(e, r);
-  if (Object.getOwnPropertySymbols) {
-    var a = Object.getOwnPropertySymbols(e);
-    for (n = 0; n < a.length; n++) t = a[n], r.indexOf(t) === -1 && {}.propertyIsEnumerable.call(e, t) && (o[t] = e[t]);
-  }
-  return o;
+import e from "react";
+//#region node_modules/react-icons/lib/iconContext.mjs
+var t = {
+	color: void 0,
+	size: void 0,
+	className: void 0,
+	style: void 0,
+	attr: void 0
+}, n = e.createContext && /*#__PURE__*/ e.createContext(t), r = [
+	"attr",
+	"size",
+	"title"
+];
+function i(e, t) {
+	if (e == null) return {};
+	var n, r, i = a(e, t);
+	if (Object.getOwnPropertySymbols) {
+		var o = Object.getOwnPropertySymbols(e);
+		for (r = 0; r < o.length; r++) n = o[r], t.indexOf(n) === -1 && {}.propertyIsEnumerable.call(e, n) && (i[n] = e[n]);
+	}
+	return i;
 }
-function d(e, r) {
-  if (e == null) return {};
-  var t = {};
-  for (var n in e) if ({}.hasOwnProperty.call(e, n)) {
-    if (r.indexOf(n) !== -1) continue;
-    t[n] = e[n];
-  }
-  return t;
+function a(e, t) {
+	if (e == null) return {};
+	var n = {};
+	for (var r in e) if ({}.hasOwnProperty.call(e, r)) {
+		if (t.indexOf(r) !== -1) continue;
+		n[r] = e[r];
+	}
+	return n;
 }
-function u() {
-  return u = Object.assign ? Object.assign.bind() : function(e) {
-    for (var r = 1; r < arguments.length; r++) {
-      var t = arguments[r];
-      for (var n in t) ({}).hasOwnProperty.call(t, n) && (e[n] = t[n]);
-    }
-    return e;
-  }, u.apply(null, arguments);
+function o() {
+	return o = Object.assign ? Object.assign.bind() : function(e) {
+		for (var t = 1; t < arguments.length; t++) {
+			var n = arguments[t];
+			for (var r in n) ({}).hasOwnProperty.call(n, r) && (e[r] = n[r]);
+		}
+		return e;
+	}, o.apply(null, arguments);
 }
-function m(e, r) {
-  var t = Object.keys(e);
-  if (Object.getOwnPropertySymbols) {
-    var n = Object.getOwnPropertySymbols(e);
-    r && (n = n.filter(function(o) {
-      return Object.getOwnPropertyDescriptor(e, o).enumerable;
-    })), t.push.apply(t, n);
-  }
-  return t;
+function s(e, t) {
+	var n = Object.keys(e);
+	if (Object.getOwnPropertySymbols) {
+		var r = Object.getOwnPropertySymbols(e);
+		t && (r = r.filter(function(t) {
+			return Object.getOwnPropertyDescriptor(e, t).enumerable;
+		})), n.push.apply(n, r);
+	}
+	return n;
 }
 function c(e) {
-  for (var r = 1; r < arguments.length; r++) {
-    var t = arguments[r] != null ? arguments[r] : {};
-    r % 2 ? m(Object(t), !0).forEach(function(n) {
-      p(e, n, t[n]);
-    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : m(Object(t)).forEach(function(n) {
-      Object.defineProperty(e, n, Object.getOwnPropertyDescriptor(t, n));
-    });
-  }
-  return e;
+	for (var t = 1; t < arguments.length; t++) {
+		var n = arguments[t] == null ? {} : arguments[t];
+		t % 2 ? s(Object(n), !0).forEach(function(t) {
+			l(e, t, n[t]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : s(Object(n)).forEach(function(t) {
+			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
+		});
+	}
+	return e;
 }
-function p(e, r, t) {
-  return (r = j(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e;
+function l(e, t, n) {
+	return (t = u(t)) in e ? Object.defineProperty(e, t, {
+		value: n,
+		enumerable: !0,
+		configurable: !0,
+		writable: !0
+	}) : e[t] = n, e;
 }
-function j(e) {
-  var r = P(e, "string");
-  return typeof r == "symbol" ? r : r + "";
+function u(e) {
+	var t = d(e, "string");
+	return typeof t == "symbol" ? t : t + "";
 }
-function P(e, r) {
-  if (typeof e != "object" || !e) return e;
-  var t = e[Symbol.toPrimitive];
-  if (t !== void 0) {
-    var n = t.call(e, r);
-    if (typeof n != "object") return n;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return (r === "string" ? String : Number)(e);
+function d(e, t) {
+	if (typeof e != "object" || !e) return e;
+	var n = e[Symbol.toPrimitive];
+	if (n !== void 0) {
+		var r = n.call(e, t || "default");
+		if (typeof r != "object") return r;
+		throw TypeError("@@toPrimitive must return a primitive value.");
+	}
+	return (t === "string" ? String : Number)(e);
 }
-function b(e) {
-  return e && e.map((r, t) => /* @__PURE__ */ i.createElement(r.tag, c({
-    key: t
-  }, r.attr), b(r.child)));
+function f(t) {
+	return t && t.map((t, n) => /*#__PURE__*/ e.createElement(t.tag, c({ key: n }, t.attr), f(t.child)));
 }
-function x(e) {
-  return (r) => /* @__PURE__ */ i.createElement(h, u({
-    attr: c({}, e.attr)
-  }, r), b(e.child));
+function p(t) {
+	return (n) => /*#__PURE__*/ e.createElement(m, o({ attr: c({}, t.attr) }, n), f(t.child));
 }
-function h(e) {
-  var r = (t) => {
-    var n = e.attr, o = e.size, a = e.title, v = O(e, g), s = o || t.size || "1em", l;
-    return t.className && (l = t.className), e.className && (l = (l ? l + " " : "") + e.className), /* @__PURE__ */ i.createElement("svg", u({
-      stroke: "currentColor",
-      fill: "currentColor",
-      strokeWidth: "0"
-    }, t.attr, n, v, {
-      className: l,
-      style: c(c({
-        color: e.color || t.color
-      }, t.style), e.style),
-      height: s,
-      width: s,
-      xmlns: "http://www.w3.org/2000/svg"
-    }), a && /* @__PURE__ */ i.createElement("title", null, a), e.children);
-  };
-  return f !== void 0 ? /* @__PURE__ */ i.createElement(f.Consumer, null, (t) => r(t)) : r(y);
+function m(a) {
+	var s = (t) => {
+		var n = a.attr, s = a.size, l = a.title, u = i(a, r), d = s || t.size || "1em", f;
+		return t.className && (f = t.className), a.className && (f = (f ? f + " " : "") + a.className), /*#__PURE__*/ e.createElement("svg", o({
+			stroke: "currentColor",
+			fill: "currentColor",
+			strokeWidth: "0"
+		}, t.attr, n, u, {
+			className: f,
+			style: c(c({ color: a.color || t.color }, t.style), a.style),
+			height: d,
+			width: d,
+			xmlns: "http://www.w3.org/2000/svg"
+		}), l && /*#__PURE__*/ e.createElement("title", null, l), a.children);
+	};
+	return n === void 0 ? s(t) : /*#__PURE__*/ e.createElement(n.Consumer, null, (e) => s(e));
 }
-export {
-  x as G
-};
+//#endregion
+export { p as t };
