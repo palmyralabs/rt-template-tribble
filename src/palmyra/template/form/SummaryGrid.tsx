@@ -102,7 +102,16 @@ function SummaryGrid(props: IGridInput) {
                 onRowClick={rowClick}  {...props.options} onDataChange={handleDataChange}
                 onFetchFailure={props.onFetchFailure}
                 initParams={props.filter ? { filter: props.filter } : undefined}
-                ref={gridRef} customizer={gridCustomizer} quickSearch={props.quickSearch} showFooter={props.showFooter} />
+                ref={gridRef} customizer={gridCustomizer} quickSearch={props.quickSearch} showFooter={props.showFooter}
+                paginationPosition={props.paginationPosition} paginationOptions={props.paginationOptions}
+                onFilterEvent={props.onFilterEvent} filterStrategy={props.filterStrategy}
+                filterControllerRef={props.filterControllerRef} stickyHeader={props.stickyHeader}
+                maxHeight={props.maxHeight} groupBy={props.groupBy} groupCollapsible={props.groupCollapsible}
+                defaultCollapsedGroups={props.defaultCollapsedGroups} aggregations={props.aggregations}
+                summaryLabel={props.summaryLabel} columnPinning={props.columnPinning} rowPinning={props.rowPinning}
+                loadingOverlay={props.loadingOverlay} loader={props.loader} loadingText={props.loadingText}
+                transformResult={props.transformResult} transformRequest={props.transformRequest}
+                 />
         </div>
     );
 }

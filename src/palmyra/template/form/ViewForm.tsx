@@ -51,7 +51,8 @@ function ViewForm(props: IFormViewInput) {
                 </div>
             </div>
             {props.headerContent}
-            <PalmyraViewForm id={id} {...props.options} onQueryData={props.onQueryData} ref={formRef}>
+            <PalmyraViewForm id={id} {...props.options} onQueryData={props.onQueryData}
+                errorVariant={props.errorVariant} ref={formRef}>
                 {props.children}
             </PalmyraViewForm>
         </div>

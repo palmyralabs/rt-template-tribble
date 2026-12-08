@@ -100,7 +100,7 @@ function NewForm(props: IFormNewInput) {
                 </div>
                 {props.headerContent}
                 <PalmyraNewForm onValidChange={setValid} {...props.options}
-                    ref={formRef} initialData={initialData}>
+                    errorVariant={props.errorVariant} ref={formRef} initialData={initialData}>
                     {props.children}
                 </PalmyraNewForm>
             </form>

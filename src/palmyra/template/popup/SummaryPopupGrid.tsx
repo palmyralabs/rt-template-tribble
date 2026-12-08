@@ -1,5 +1,6 @@
 
 import { FC, ReactNode, useEffect, useRef } from "react";
+import { ErrorVariant } from "@palmyralabs/rt-forms";
 import { ISummaryGridInput } from "../Types";
 import { topic } from "@palmyralabs/ts-utils";
 import { useGridColumnCustomizer } from "@palmyralabs/rt-forms";
@@ -12,6 +13,7 @@ import '../../template/Layout.css';
 import { getTitle } from "../util/TitleUtil";
 
 interface IPopupGridInput extends ISummaryGridInput {
+    errorVariant?: ErrorVariant,
     EditFormlet: FC,
     NewFormlet: FC,
     gridRef?: any,
@@ -110,7 +112,15 @@ function SummaryPopupGrid(props: IPopupGridInput) {
             pageSize={props.pageSize} {...props.options} getPluginOptions={props.getPluginOptions}
             onFetchFailure={props.onFetchFailure}
             initParams={props.filter ? { filter: props.filter } : undefined}
-            ref={gridRef} customizer={gridCustomizer} quickSearch={props.quickSearch} showFooter={props.showFooter} />
+            ref={gridRef} customizer={gridCustomizer} quickSearch={props.quickSearch} showFooter={props.showFooter}
+            paginationPosition={props.paginationPosition} paginationOptions={props.paginationOptions}
+            onFilterEvent={props.onFilterEvent} filterStrategy={props.filterStrategy}
+            filterControllerRef={props.filterControllerRef} stickyHeader={props.stickyHeader}
+            maxHeight={props.maxHeight} groupBy={props.groupBy} groupCollapsible={props.groupCollapsible}
+            defaultCollapsedGroups={props.defaultCollapsedGroups} aggregations={props.aggregations}
+            summaryLabel={props.summaryLabel} columnPinning={props.columnPinning} rowPinning={props.rowPinning}
+            loadingOverlay={props.loadingOverlay} loader={props.loader} loadingText={props.loadingText}
+            transformResult={props.transformResult} transformRequest={props.transformRequest} />
         <PopupForm {...props} gridRef={gridRef} ref={dialogFormRef} />
     </div>
     );

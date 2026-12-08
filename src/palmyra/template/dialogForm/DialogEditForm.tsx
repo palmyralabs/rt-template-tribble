@@ -61,7 +61,7 @@ const DialogEditForm: FC<IDialogEditInput> = (props) => {
             centered size={modalSize} closeOnClickOutside={false} trapFocus={false}>
             {props.headerContent}
             <PalmyraEditForm ref={formRef} onValidChange={setValid} id={props.id}
-                {...props.options} onQueryData={props.onQueryData}>
+                {...props.options} onQueryData={props.onQueryData} errorVariant={props.errorVariant}>
                 <div onKeyDown={handleKeyPress}>
                     {props.children}
                 </div>

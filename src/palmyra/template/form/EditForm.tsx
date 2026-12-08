@@ -99,7 +99,7 @@ function EditForm(props: IFormEditInput) {
                 </div>
                 {props.headerContent}
                 <PalmyraEditForm mode="edit" id={id} {...props.options} onQueryData={onQueryData}
-                    onValidChange={setValid} ref={formRef}>
+                    errorVariant={props.errorVariant} onValidChange={setValid} ref={formRef}>
                     {props.children}
                 </PalmyraEditForm>
             </form>

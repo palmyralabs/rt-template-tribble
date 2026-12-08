@@ -31,7 +31,7 @@ const PopupGridControls = (props: PopupGridPluginOptions) => {
         {pluginOptions.filterField}
         {o.quickSearch && <QuickSearch width="200" queryRef={o.queryRef}
             columns={o.columns} {...pluginOptions.quickSearch} />}
-        <FilterButton {...o} />
+        <FilterButton {...o} getPluginOptions={getPluginOptions} />
         {activeFilters > 0 && pluginOptions.onClearFilters &&
             <Button variant="subtle" className="py-reset-button" onClick={pluginOptions.onClearFilters}>
                 Clear filters ({activeFilters})

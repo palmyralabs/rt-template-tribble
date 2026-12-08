@@ -24,9 +24,12 @@ const SummaryGridControls = (props: SummaryGridPluginOptions) => {
 
     return (<>
         {pluginOptions.filterField}
-        {o.quickSearch && <QuickSearch width="200" queryRef={o.queryRef}
-            columns={o.columns} {...pluginOptions.quickSearch} />}
-        <FilterButton {...o} />
+        {(o.quickSearch || pluginOptions.quickSearch?.visible) && <QuickSearch width="200" queryRef={o.queryRef}
+            columns={o.columns} {...pluginOptions.quickSearch}
+            attribute={typeof o.quickSearch === 'string' ? o.quickSearch : undefined}
+            filterController={(o as any).filterController}
+        />}
+        <FilterButton {...o} getPluginOptions={getPluginOptions} />
         {activeFilters > 0 && pluginOptions.onClearFilters &&
             <Button variant="subtle" className="py-reset-button" onClick={pluginOptions.onClearFilters}>
                 Clear filters ({activeFilters})

@@ -2,6 +2,7 @@
 import { Button, Modal } from "@mantine/core";
 import { useDisclosure } from '@mantine/hooks';
 import { ErrorHandler } from "@palmyralabs/palmyra-wire";
+import { ErrorVariant } from "@palmyralabs/rt-forms";
 import { FC, forwardRef, RefObject, useImperativeHandle, useRef, useState } from "react";
 import { IoMdClose } from "react-icons/io";
 import { MdDone } from "react-icons/md";
@@ -36,6 +37,7 @@ interface IDialogGridFormInput {
     dialogWidth?: string,
     dialogMinWidth?: string
     enableSaveVariants?: boolean
+    errorVariant?: ErrorVariant
 }
 
 interface IDialogForm {
@@ -111,9 +113,11 @@ const SummaryDialogForm = forwardRef((props: IDialogGridFormInput, ref: RefObjec
             {data?.[idKey] ?
                 <EditForm setValid={setValid} formRef={formRef} onQueryFailure={onQueryFailure}
                     handleKeyPress={handleKeyPress} options={props.options} customDataSection={editCustomData}
+                    errorVariant={props.errorVariant}
                     {...props.options} id={data?.[idKey]} FORMLET={EditFormlet} />
                 : <NewForm setValid={setValid} formRef={formRef} customDataSection={newCustomData}
                     handleKeyPress={handleKeyPress} options={props.options}
+                    errorVariant={props.errorVariant}
                     {...props.options} initialData={data} FORMLET={NewFormlet} />}
             <div className="py-drawer-form-btn-container">
                 <Button

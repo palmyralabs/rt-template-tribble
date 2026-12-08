@@ -68,7 +68,7 @@ function SaveForm(props: IFormEditInput) {
                     </div>
                 </div>
                 <PalmyraEditForm mode="save" id={id} {...props.options} onQueryData={onQueryData}
-                    onValidChange={setValid} ref={formRef}>
+                    errorVariant={props.errorVariant} onValidChange={setValid} ref={formRef}>
                     {props.children}
                 </PalmyraEditForm>
             </form>

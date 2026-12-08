@@ -1,6 +1,6 @@
 import { FC, RefObject, useContext } from "react";
 import { IOptions } from "../Types";
-import { ISaveForm, PalmyraNewForm, StoreFactoryContext } from "@palmyralabs/rt-forms";
+import { ErrorVariant, ISaveForm, PalmyraNewForm, StoreFactoryContext } from "@palmyralabs/rt-forms";
 
 interface IFormInput {
     options: IOptions,
@@ -10,6 +10,7 @@ interface IFormInput {
     setValid: (s: any) => void,
     formRef: RefObject<ISaveForm>
     customDataSection?: any
+    errorVariant?: ErrorVariant
 }
 
 function NewForm(props: IFormInput) {
@@ -21,7 +22,7 @@ function NewForm(props: IFormInput) {
         <form onKeyDown={handleKeyPress}>
             {props.customDataSection}
             <PalmyraNewForm onValidChange={setValid} ref={formRef} storeFactory={storeFactory}
-                {...props.options} initialData={initialData}>
+                {...props.options} errorVariant={props.errorVariant} initialData={initialData}>
                 <Children />
             </PalmyraNewForm>
         </form>

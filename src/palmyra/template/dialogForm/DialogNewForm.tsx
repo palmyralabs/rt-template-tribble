@@ -71,7 +71,7 @@ const DialogNewForm: FC<IDialogNewInput> = (props) => {
             centered size={modalSize} closeOnClickOutside={false} trapFocus={false}>
             {props.headerContent}
             <PalmyraNewForm onValidChange={setValid} {...props.options} onQueryData={props.onQueryData}
-                ref={formRef}>
+                errorVariant={props.errorVariant} ref={formRef}>
                 <div onKeyDown={handleKeyPress}>
                     {props.children}
                 </div>

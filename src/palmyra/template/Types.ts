@@ -1,6 +1,6 @@
 import { IEndPoint, IEndPointOptions, MultiEndPoint } from "@palmyralabs/palmyra-wire"
-import { DataGridPluginOptions, IExportOptions, PalmyraGridOptions } from "@palmyralabs/rt-forms"
-import { IDataGridDefaultControlConfig } from "@palmyralabs/rt-forms-mantine"
+import { DataGridPluginOptions, ErrorVariant, IExportOptions, PalmyraGridOptions } from "@palmyralabs/rt-forms"
+import { GridXExtraProps, IDataGridDefaultControlConfig } from "@palmyralabs/rt-forms-mantine"
 import { FC, JSX, ReactNode } from "react"
 
 type ITitle = string | {
@@ -36,6 +36,7 @@ interface IFormInput {
 }
 
 interface IFormEditInput extends IPageInput {
+    errorVariant?: ErrorVariant,
     options?: IOptions,
     id: string,
     children?: any,
@@ -58,6 +59,7 @@ interface IFormEditInput extends IPageInput {
 }
 
 interface IFormNewInput extends IPageInput, IFormInput {
+    errorVariant?: ErrorVariant,
     options?: IOptions,
     children?: any,
     id?: string,
@@ -80,6 +82,7 @@ interface IFormNewInput extends IPageInput, IFormInput {
 }
 
 interface IFormViewInput extends IPageInput, IFormInput {
+    errorVariant?: ErrorVariant,
     options: IOptions,
     id: string,
     children: any
@@ -95,7 +98,11 @@ interface IFormViewInput extends IPageInput, IFormInput {
     isEnableEdit?: boolean
 }
 
-interface IGridInput {
+interface IGridInput extends Pick<GridXExtraProps,
+    'paginationPosition' | 'paginationOptions' | 'onFilterEvent' | 'filterStrategy' |
+    'filterControllerRef' | 'stickyHeader' | 'maxHeight' | 'groupBy' | 'groupCollapsible' |
+    'defaultCollapsedGroups' | 'aggregations' | 'summaryLabel' | 'columnPinning' | 'rowPinning' |
+    'loadingOverlay' | 'loader' | 'loadingText' | 'transformResult' | 'transformRequest'> {
     customizer?: PalmyraGridOptions<any>['customizer'],
     quickSearch?: string,
     lsKey?: string,

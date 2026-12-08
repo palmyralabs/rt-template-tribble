@@ -1,5 +1,5 @@
 import { ColumnDefinition, PalmyraForm } from "@palmyralabs/rt-forms";
-import { SummaryGrid, ITemplateGridControlConfig, DialogNewForm } from "../../../src/main";
+import { SummaryGrid, ITemplateGridControlConfig, DialogNewForm, SummaryGridControls } from "../../../src/main";
 import ProjectFormlet from "../Form/ProjectFormlet";
 import { containsFilter, MantineServerLookup, MantineTextField, useGridPersistedFilter } from "@palmyralabs/rt-forms-mantine";
 import { useEffect, useRef, useState } from "react";
@@ -259,13 +259,14 @@ function Grid(props: any) {
         onNewClick: () => setDialogOpen(true),
         aclCode: 'PROJECT.POST',
         aclCheck: () => true,
-        filterField: FilterField,
+        // filterField: FilterField,
         customBtn: <Button variant="light" size="compact-sm"
             leftSection={<FiDownload size={14} />} onClick={() => { }}>Export PDF</Button>,
         exportFormats: { csv: 'CSV', excel: 'Excel' },
         filters,
         setFilters,
-        onClearFilters: clearFilters
+        onClearFilters: clearFilters,
+        filter: { buttonPosition: 'top', helper: { visible: true }, indicator: { showCount: true } }
     });
 
     return (
@@ -275,8 +276,10 @@ function Grid(props: any) {
                 columns={fields}
                 pageName={props.pageName}
                 title={"Summary Grid"}
-                options={{ endPoint }}
+                options={{ endPoint }} 
+                paginationOptions={{variant:'secondary',showGoTo:true}}
                 getPluginOptions={getPluginOptions}
+                DataGridControls={SummaryGridControls}
                 getRowClass={(row) => Number(row.physicalProgress) < 50 ? 'py-row-warn' : undefined}
                 selectable="multi"
                 selectionBarContent={(rows, clear) => (
@@ -291,7 +294,7 @@ function Grid(props: any) {
                 pageSize={[5, 10, 20]} />
             <DialogNewForm open={dialogOpen} onClose={() => setDialogOpen(false)}
                 title="New Project" size="xl" successMsg="Project created"
-                options={{ endPoint: getProjectEndPoint() }}
+                options={{ endPoint: getProjectEndPoint() }} errorVariant="tooltip"
                 onRefresh={() => gridRef.current?.refresh()}>
                 <ProjectFormlet />
             </DialogNewForm>
