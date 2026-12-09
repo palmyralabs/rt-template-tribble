@@ -40,7 +40,7 @@ interface IFormEditInput extends IPageInput {
     options?: IOptions,
     id: string,
     children?: any,
-    endPoint: string | MultiEndPoint
+    endPoint?: string | MultiEndPoint
     // customizer?: IFormCustomizer,
     onSaveSuccess?: (data: any) => void;
     onSaveFailure?: (e: any) => void;
@@ -56,6 +56,9 @@ interface IFormEditInput extends IPageInput {
     saveDisabled?: boolean
     customBtn?: ReactNode
     headerContent?: ReactNode
+    confirmUnsavedChanges?: boolean
+    unsavedMessage?: string
+    unsavedConfirm?: (p: { open: boolean; title?: string; message?: string; onConfirm: () => void; onCancel: () => void }) => ReactNode
 }
 
 interface IFormNewInput extends IPageInput, IFormInput {
@@ -79,6 +82,9 @@ interface IFormNewInput extends IPageInput, IFormInput {
     saveDisabled?: boolean
     customBtn?: ReactNode
     headerContent?: ReactNode
+    confirmUnsavedChanges?: boolean
+    unsavedMessage?: string
+    unsavedConfirm?: (p: { open: boolean; title?: string; message?: string; onConfirm: () => void; onCancel: () => void }) => ReactNode
 }
 
 interface IFormViewInput extends IPageInput, IFormInput {
@@ -98,13 +104,8 @@ interface IFormViewInput extends IPageInput, IFormInput {
     isEnableEdit?: boolean
 }
 
-interface IGridInput extends Pick<GridXExtraProps,
-    'paginationPosition' | 'paginationOptions' | 'onFilterEvent' | 'filterStrategy' |
-    'filterControllerRef' | 'stickyHeader' | 'maxHeight' | 'groupBy' | 'groupCollapsible' |
-    'defaultCollapsedGroups' | 'aggregations' | 'summaryLabel' | 'columnPinning' | 'rowPinning' |
-    'loadingOverlay' | 'loader' | 'loadingText' | 'transformResult' | 'transformRequest'> {
+interface IGridInput extends GridXExtraProps {
     customizer?: PalmyraGridOptions<any>['customizer'],
-    quickSearch?: string,
     lsKey?: string,
     options: IOptions & queryOptions,
     columns: PalmyraGridOptions<any>['columns'],
@@ -119,8 +120,6 @@ interface IGridInput extends Pick<GridXExtraProps,
     DataGridPagination?: (props: DataGridPluginOptions) => JSX.Element;
     EmptyChild?: FC;
     onDataChange?: (newData: any[], oldData?: any[]) => void;
-    onFetchFailure?: (error: any) => void;
-    filter?: any
 }
 
 interface ISummaryGridInput extends IPageInput, IGridInput {

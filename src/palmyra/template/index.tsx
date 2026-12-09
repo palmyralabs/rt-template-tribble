@@ -16,6 +16,11 @@ export type { PageHeaderProps, Breadcrumb, WorkflowAction, StatusInfo } from "./
 export { DeleteConfirmDialog } from "./dialog/DeleteConfirmDialog"
 export type { DeleteConfirmDialogInput, ContentItem } from "./dialog/DeleteConfirmDialog"
 
+export { ConfirmDialog } from "./dialog/ConfirmDialog"
+export type { IConfirmDialogProps } from "./dialog/ConfirmDialog"
+export { useUnsavedGuard } from "./hooks/useUnsavedGuard"
+export type { IUnsavedGuardInput, IUnsavedConfirmRenderProps } from "./hooks/useUnsavedGuard"
+
 export { SummaryDialogForm } from "./popup/SummaryDialogForm"
 export type { IDialogForm, IDialogGridFormInput } from "./popup/SummaryDialogForm"
 export { SummaryDrawerForm } from "./popup/SummaryDrawerForm"

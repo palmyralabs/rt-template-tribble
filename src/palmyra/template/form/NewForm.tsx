@@ -7,6 +7,7 @@ import { Button } from "@mantine/core";
 import { IoMdClose } from "react-icons/io";
 import { FaCheck } from "react-icons/fa";
 import { getTitle } from "../util/TitleUtil";
+import { useUnsavedGuard } from "../hooks/useUnsavedGuard";
 
 
 function NewForm(props: IFormNewInput) {
@@ -55,6 +56,7 @@ function NewForm(props: IFormNewInput) {
                     toast.success(props.successMsg);
                 if (props.onSaveSuccess)
                     await props.onSaveSuccess(_d);
+                guard.markSaved();
                 return navigate('../' + pageName);
             }
         }).catch((e) => {
@@ -78,6 +80,15 @@ function NewForm(props: IFormNewInput) {
 
     const isDisabled = !(isValid && isAclAccess) || !!props.saveDisabled;
 
+    const guard = useUnsavedGuard(formRef, {
+        enabled: !!props.confirmUnsavedChanges,
+        captureOnMount: true,
+        warnOnUnload: true,
+        message: props.unsavedMessage,
+        renderConfirm: props.unsavedConfirm
+    });
+    const handleCancel = () => guard.requestClose(() => window.history.back());
+
     return (
         <div className='py-form-container'>
             <form onKeyDown={handleKeyPress}>
@@ -95,7 +106,7 @@ function NewForm(props: IFormNewInput) {
                 <div className="py-form-footer">
                     <Button
                         className='py-cancel-filled-button'
-                        onClick={() => window.history.back()}
+                        onClick={handleCancel}
                         leftSection={<IoMdClose className="py-button-icon" />}>
                         Cancel
                     </Button>
@@ -106,6 +117,7 @@ function NewForm(props: IFormNewInput) {
                     </Button>
                 </div>
             </form>
+            {guard.confirmElement}
         </div>
     );
 }

@@ -70,6 +70,7 @@ function DrawerGrid(props: any) {
             <div className="py-grid-container">
                 <SummaryPopupGrid NewFormlet={Formlet} EditFormlet={Formlet}
                     getPluginOptions={getPluginOptions} width={'300px'}
+                    confirmUnsavedChanges
                     columns={fields} quickSearch="name" popup="drawer"
                     pageName={props.pageName} title={{
                         grid: "SummaryDrawer Grid", edit: "Edit Drawer Grid",

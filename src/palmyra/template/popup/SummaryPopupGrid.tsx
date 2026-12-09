@@ -30,6 +30,9 @@ interface IPopupGridInput extends ISummaryGridInput {
     popup?: 'dialog' | 'drawer',
     onSaveSuccess?: (data: any) => void;
     onSaveFailure?: (e: any) => void;
+    confirmUnsavedChanges?: boolean,
+    unsavedMessage?: string,
+    unsavedConfirm?: (p: { open: boolean; title?: string; message?: string; onConfirm: () => void; onCancel: () => void }) => ReactNode,
     selectable?: 'single' | 'multi' | boolean,
     onSelectionChange?: (rows: any[]) => void,
     selectionBarContent?: (rows: any[], clear: () => void) => ReactNode
@@ -115,7 +118,7 @@ function SummaryPopupGrid(props: IPopupGridInput) {
             pageSize={props.pageSize} {...props.options} getPluginOptions={props.getPluginOptions}
             onFetchFailure={props.onFetchFailure}
             initParams={props.filter ? { filter: props.filter } : undefined}
-            ref={gridRef} customizer={gridCustomizer} quickSearch={props.quickSearch} showFooter={props.showFooter}
+            ref={gridRef} customizer={gridCustomizer} quickSearch={props.quickSearch as any} showFooter={props.showFooter}
             paginationPosition={props.paginationPosition} paginationOptions={props.paginationOptions}
             onFilterEvent={props.onFilterEvent} filterStrategy={props.filterStrategy}
             filterControllerRef={props.filterControllerRef} stickyHeader={props.stickyHeader}

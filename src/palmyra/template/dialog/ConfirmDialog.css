@@ -1,0 +1,26 @@
+.py-confirm-dialog-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 4px 0 8px;
+}
+
+.py-confirm-dialog-icon {
+    color: #f59e0b;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.py-confirm-dialog-message {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--default-text-color, #3b3b46);
+}
+
+.py-confirm-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}

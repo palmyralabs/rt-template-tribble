@@ -104,8 +104,9 @@ function SummaryGrid(props: IGridInput) {
                 endPoint={props.options.endPoint} endPointOptions={props.options.endPointOptions}
                 onRowClick={rowClick}  {...props.options} onDataChange={handleDataChange}
                 onFetchFailure={props.onFetchFailure}
+                tableOptions={props.tableOptions} persist={props.persist}
                 initParams={props.filter ? { filter: props.filter } : undefined}
-                ref={gridRef} customizer={gridCustomizer} quickSearch={props.quickSearch} showFooter={props.showFooter}
+                ref={gridRef} customizer={gridCustomizer} quickSearch={props.quickSearch as any} showFooter={props.showFooter}
                 paginationPosition={props.paginationPosition} paginationOptions={props.paginationOptions}
                 onFilterEvent={props.onFilterEvent} filterStrategy={props.filterStrategy}
                 filterControllerRef={props.filterControllerRef} stickyHeader={props.stickyHeader}

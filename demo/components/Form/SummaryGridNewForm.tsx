@@ -8,7 +8,8 @@ const SummaryGridNewForm = () => {
     return (
         <StoreScope baseUrl={grids.project.baseUrl}>
             <NewForm options={{ endPoint: getProjectEndPoint() }} pageName="grid"
-                title="New Project" successMsg="Project created successfully">
+                title="New Project" successMsg="Project created successfully"
+                confirmUnsavedChanges unsavedMessage="Discard the new project?">
                 <ProjectFormlet />
             </NewForm>
         </StoreScope>

@@ -7,6 +7,7 @@ import { Button } from "@mantine/core";
 import { FaCheck } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
 import { getTitle } from "../util/TitleUtil";
+import { useUnsavedGuard } from "../hooks/useUnsavedGuard";
 
 
 function EditForm(props: IFormEditInput) {
@@ -16,6 +17,15 @@ function EditForm(props: IFormEditInput) {
     const formRef = props.formRef ? props.formRef : useRef<ISaveForm>(null);
     const id = props.id;
     const pageName = props.pageName;
+
+    const guard = useUnsavedGuard(formRef, {
+        enabled: !!props.confirmUnsavedChanges,
+        captureOnMount: false,
+        warnOnUnload: true,
+        message: props.unsavedMessage,
+        renderConfirm: props.unsavedConfirm
+    });
+    const handleCancel = () => guard.requestClose(() => window.history.back());
 
     const isAclAccess = props.aclCode ? (props.aclCheck ? props.aclCheck(props.aclCode) : true) : true;
 
@@ -47,6 +57,7 @@ function EditForm(props: IFormEditInput) {
                     toast.success(props.successMsg);
                 if (props.onSaveSuccess)
                     props.onSaveSuccess(_d);
+                guard.markSaved();
                 navigate('../' + pageName);
             }
         }).catch((e) => {
@@ -59,6 +70,7 @@ function EditForm(props: IFormEditInput) {
     }
 
     const onQueryData = (d: any) => {
+        guard.captureBaseline(d);
         if (props.onDataRefresh)
             props.onDataRefresh(d);
         if (props.onQueryData)
@@ -94,7 +106,7 @@ function EditForm(props: IFormEditInput) {
                 <div className="py-form-footer">
                     <Button
                         className='py-cancel-filled-button'
-                        onClick={() => window.history.back()}
+                        onClick={handleCancel}
                         leftSection={<IoMdClose className="py-button-icon"/>}>
                         Cancel
                     </Button>
@@ -105,6 +117,7 @@ function EditForm(props: IFormEditInput) {
                     </Button>
                 </div>
             </form>
+            {guard.confirmElement}
         </div >
     );
 }

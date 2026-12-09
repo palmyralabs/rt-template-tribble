@@ -14,6 +14,7 @@ interface IFormInput {
     formRef: RefObject<ISaveForm>
     customDataSection?: any
     errorVariant?: ErrorVariant
+    onQueryData?: (data: any) => any
 }
 
 function EditForm(props: IFormInput) {
@@ -25,7 +26,8 @@ function EditForm(props: IFormInput) {
         <form onKeyDown={handleKeyPress}>
             {props.customDataSection}
             <PalmyraEditForm onValidChange={setValid} ref={formRef} storeFactory={storeFactory}
-                {...props.options} id={id} errorVariant={props.errorVariant} onQueryFailure={props.onQueryFailure}>
+                {...props.options} id={id} errorVariant={props.errorVariant}
+                onQueryData={props.onQueryData} onQueryFailure={props.onQueryFailure}>
                 <Children />
             </PalmyraEditForm>
         </form>

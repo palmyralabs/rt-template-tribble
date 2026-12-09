@@ -1,7 +1,8 @@
 import { Button, Modal } from "@mantine/core";
 import { ISaveForm, PalmyraNewForm } from "@palmyralabs/rt-forms";
+import { useUnsavedGuard } from "../hooks/useUnsavedGuard";
 import { topic } from "@palmyralabs/ts-utils";
-import { FC, useRef, useState } from "react";
+import { FC, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { FaCheck } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
@@ -22,6 +23,15 @@ const DialogNewForm: FC<IDialogNewInput> = (props) => {
     const formRef = props.formRef ? props.formRef : useRef<ISaveForm>(null);
 
     const isAclAccess = props.aclCode ? (props.aclCheck ? props.aclCheck(props.aclCode) : true) : true;
+
+    const guard = useUnsavedGuard(formRef, {
+        captureOnMount: false,
+        enabled: !!props.confirmUnsavedChanges,
+        message: props.unsavedMessage,
+        renderConfirm: props.unsavedConfirm
+    });
+    useEffect(() => { if (open) guard.captureBaseline(); }, [open]);
+    const requestClose = () => guard.requestClose(onClose);
 
     const prepareRequestData = (ref: any, customProps?: any) => {
         const oldData = ref?.current?.getData() || {};
@@ -47,6 +57,7 @@ const DialogNewForm: FC<IDialogNewInput> = (props) => {
             if (onRefresh) onRefresh();
             if (refreshTopic) topic.publish(refreshTopic, {});
             if (props.onSaveSuccess) await props.onSaveSuccess(d);
+            guard.markSaved();
             if (onClose) onClose();
         }).catch((e) => {
             if (props.onSaveFailure) props.onSaveFailure(e);
@@ -67,7 +78,8 @@ const DialogNewForm: FC<IDialogNewInput> = (props) => {
     const isDisabled = !(isValid && isAclAccess) || !!props.saveDisabled;
 
     return (
-        <Modal opened={open} onClose={onClose} title={getTitle(props.title, 'new')} zIndex={999}
+        <>
+        <Modal opened={open} onClose={requestClose} title={getTitle(props.title, 'new')} zIndex={999}
             centered size={modalSize} closeOnClickOutside={false} trapFocus={false}>
             {props.headerContent}
             <PalmyraNewForm onValidChange={setValid} {...props.options} onQueryData={props.onQueryData}
@@ -78,7 +90,7 @@ const DialogNewForm: FC<IDialogNewInput> = (props) => {
             </PalmyraNewForm>
             <div className="py-drawer-form-btn-container">
                 {props.customBtn}
-                <Button onClick={onClose}
+                <Button onClick={requestClose}
                     leftSection={<IoMdClose className="py-button-icon" />}
                     className="py-cancel-filled-button">
                     Cancel
@@ -91,6 +103,8 @@ const DialogNewForm: FC<IDialogNewInput> = (props) => {
                 </Button>
             </div>
         </Modal>
+        {guard.confirmElement}
+        </>
     );
 };
 

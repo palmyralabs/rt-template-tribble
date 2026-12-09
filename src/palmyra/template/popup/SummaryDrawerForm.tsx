@@ -2,7 +2,8 @@
 import { Button, Drawer } from "@mantine/core";
 import { ErrorHandler } from "@palmyralabs/palmyra-wire";
 import { ErrorVariant } from "@palmyralabs/rt-forms";
-import { FC, forwardRef, RefObject, useImperativeHandle, useRef, useState } from "react";
+import { useUnsavedGuard } from "../hooks/useUnsavedGuard";
+import { FC, forwardRef, RefObject, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { IoMdClose } from "react-icons/io";
 import { MdDone } from "react-icons/md";
 import { useSaveForm } from "../hooks/useSaveForm";
@@ -33,6 +34,8 @@ interface IDialogGridFormInput {
         edit?: any
     }
     errorVariant?: ErrorVariant
+    confirmUnsavedChanges?: boolean
+    unsavedMessage?: string
 }
 
 interface IDrawerForm {
@@ -89,13 +92,23 @@ const SummaryDrawerForm = forwardRef((props: IDialogGridFormInput, ref: RefObjec
         setValid, isValid, formRef } = useSaveForm({ onCancel, onComplete, onFailure: handleError, onSave: handleOnSave });
 
     const drawerOpen: boolean = data != undefined;
+    const isEdit = !!data?.[idKey];
+    const guard = useUnsavedGuard(formRef, {
+        captureOnMount: false,
+        enabled: !!props.confirmUnsavedChanges,
+        message: props.unsavedMessage,
+        renderConfirm: (props as any).unsavedConfirm
+    });
+    useEffect(() => { if (drawerOpen && !isEdit) guard.captureBaseline(); }, [drawerOpen, isEdit]);
+    const requestCancel = () => guard.requestClose(doCancel);
     const EditFormlet = props.EditFormlet;
     const NewFormlet = props.NewFormlet;
     const formTitle = (!data?.[idKey]) ? getTitle(props.title, 'new') : getTitle(props.title, 'edit');
 
     const newCustomData = props.customDataSection?.new || ''
     const editCustomData = props.customDataSection?.edit || ''
-    return (<Drawer position="right" opened={drawerOpen} onClose={onCancel} title={formTitle}
+    return (<>
+        <Drawer position="right" opened={drawerOpen} onClose={requestCancel} title={formTitle}
         size={drawerSize}
         styles={{
             content: minWidth ? { minWidth } : undefined,
@@ -104,6 +117,7 @@ const SummaryDrawerForm = forwardRef((props: IDialogGridFormInput, ref: RefObjec
         <div className="py-drawer-content-container">
             {data?.[idKey] ?
                 <EditForm setValid={setValid} formRef={formRef} onQueryFailure={onQueryFailure}
+                    onQueryData={() => guard.captureBaseline()}
                     handleKeyPress={handleKeyPress} options={props.options} customDataSection={editCustomData}
                     errorVariant={props.errorVariant}
                     {...props.options} id={data?.[idKey]} FORMLET={EditFormlet} />
@@ -115,7 +129,7 @@ const SummaryDrawerForm = forwardRef((props: IDialogGridFormInput, ref: RefObjec
                 <div>
                     <Button
                         className='py-cancel-filled-button'
-                        onClick={doCancel} tabIndex={-1} leftSection={<IoMdClose className="py-button-icon" />}>
+                        onClick={requestCancel} tabIndex={-1} leftSection={<IoMdClose className="py-button-icon" />}>
                         Cancel
                     </Button>
                 </div>
@@ -144,7 +158,9 @@ const SummaryDrawerForm = forwardRef((props: IDialogGridFormInput, ref: RefObjec
                 </div>}
             </div>
         </div>
-    </Drawer>);
+    </Drawer>
+    {guard.confirmElement}
+    </>);
 });
 
 export { SummaryDrawerForm };

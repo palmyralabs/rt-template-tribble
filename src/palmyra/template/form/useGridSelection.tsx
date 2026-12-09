@@ -56,6 +56,7 @@ const useGridSelection = (opts: IGridSelectionInput) => {
     });
 
     const preProcessColumns = (columnDefs: any[]) => {
+        if (columnDefs.some((c) => c && c.id === 'select')) return;
         const checkBoxColumn = {
             id: 'select',
             header: multi

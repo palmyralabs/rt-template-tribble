@@ -13,6 +13,7 @@ const SummaryGridEditForm = () => {
         <StoreScope baseUrl={grids.project.baseUrl}>
             <EditForm pageName="grid" id={params.id} options={{ endPoint: getProjectEndPoint() }}
                 title="Edit Project" successMsg="Project updated"
+                confirmUnsavedChanges unsavedMessage="Discard your edits?"
                 customRequestData={{ source: 'demo' }}
                 customBtn={<Button variant="light" size="compact-sm"
                     leftSection={<FiDownload size={14} />} onClick={() => { }}>Export</Button>}

@@ -3,6 +3,8 @@ import { ColumnDefinition, FieldGroupContainer } from "@palmyralabs/rt-forms";
 import { NumberField, TextField } from "../../form";
 import { PopupGridControls } from "../../../src/palmyra/template/popup/PopupGridControls";
 import { useDemoConfig, StoreScope } from "../../config/DemoConfigContext";
+import { Button, Modal } from "@mantine/core";
+import { FiAlertTriangle } from "react-icons/fi";
 
 
 function DialogGrid(props: any) {
@@ -68,6 +70,20 @@ function DialogGrid(props: any) {
             <div className="py-grid-container">
                 <SummaryPopupGrid popup="dialog"
                     size="xl"
+                    confirmUnsavedChanges
+                    unsavedMessage="You have unsaved changes in this popup. Discard them?xfd"
+                    unsavedConfirm={({ open, title, message, onConfirm, onCancel }) => (
+                        <Modal opened={open} onClose={onCancel} title={title} centered zIndex={1200} size="sm">
+                            <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '4px 0 10px' }}>
+                                <FiAlertTriangle size={22} color="#e8590c" />
+                                <span style={{ fontSize: 14, lineHeight: 1.5 }}>{message}</span>
+                            </div>
+                            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 8 }}>
+                                <Button variant="default" size="sm" onClick={onCancel}>Keep editing</Button>
+                                <Button color="orange" size="sm" onClick={onConfirm}>Discard</Button>
+                            </div>
+                        </Modal>
+                    )}
                     NewFormlet={Formlet} EditFormlet={Formlet}
                     columns={fields}
                     pageName={props.pageName} errorText={"jhjh"}
