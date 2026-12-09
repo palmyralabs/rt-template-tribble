@@ -116,6 +116,8 @@ interface IGridInput extends Pick<GridXExtraProps,
     childProps?: Record<any, any>,
     getPluginOptions?: PalmyraGridOptions<any>['getPluginOptions'];
     DataGridControls?: (props: DataGridPluginOptions) => JSX.Element;
+    DataGridPagination?: (props: DataGridPluginOptions) => JSX.Element;
+    EmptyChild?: FC;
     onDataChange?: (newData: any[], oldData?: any[]) => void;
     onFetchFailure?: (error: any) => void;
     filter?: any

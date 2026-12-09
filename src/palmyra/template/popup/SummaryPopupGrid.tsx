@@ -107,7 +107,8 @@ function SummaryPopupGrid(props: IPopupGridInput) {
             </div>}
         <PalmyraGrid title={getTitle(props.title, 'grid')} columns={props.columns} DataGridControlProps={{ setFormData: setData, exportOptions: props.exportOptions }}
             pagination={props.pagination} onDataChange={handleDataChange} lsKey={props.lsKey}
-            DataGridControls={DataGridControls} onRowClick={rowClick} defaultParams={props.defaultParams}
+            DataGridControls={DataGridControls} DataGridPagination={props.DataGridPagination} EmptyChild={props.EmptyChild}
+            onRowClick={rowClick} defaultParams={props.defaultParams}
             endPoint={props.options.endPoint} endPointOptions={props.options.endPointOptions}
             pageSize={props.pageSize} {...props.options} getPluginOptions={props.getPluginOptions}
             onFetchFailure={props.onFetchFailure}

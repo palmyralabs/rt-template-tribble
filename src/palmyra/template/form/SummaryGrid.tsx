@@ -98,6 +98,7 @@ function SummaryGrid(props: IGridInput) {
                 columns={props.columns} pagination={props.pagination} pageSize={props.pageSize}
                 getPluginOptions={props.getPluginOptions} defaultParams={props.defaultParams}
                 DataGridControls={DataGridControls} DataGridControlProps={{ newRecord, exportOptions: props.exportOptions }}
+                DataGridPagination={props.DataGridPagination} EmptyChild={props.EmptyChild}
                 endPoint={props.options.endPoint} endPointOptions={props.options.endPointOptions}
                 onRowClick={rowClick}  {...props.options} onDataChange={handleDataChange}
                 onFetchFailure={props.onFetchFailure}
