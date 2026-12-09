@@ -1,4 +1,4 @@
-import { ColumnChooserButton, ExportDataButton, FilterButton, QuickSearch } from "@palmyralabs/rt-forms-mantine";
+import { ColumnChooserButton, DensityButton, ExportDataButton, FilterButton, QuickSearch } from "@palmyralabs/rt-forms-mantine";
 import { ITemplateGridControlConfig, SummaryGridPluginOptions } from "../Types";
 import { Button } from "@mantine/core";
 
@@ -16,6 +16,9 @@ const SummaryGridControls = (props: SummaryGridPluginOptions) => {
     const columnChooser = pluginOptions.columnChooser || {};
     const showColumnChooser = columnChooser.visible !== false
         && Array.isArray(o.columns) && o.columns.length > 0;
+
+    const densityCfg = pluginOptions.density || {};
+    const showDensity = densityCfg.visible === true && typeof (o as any).setDensity === 'function';
 
     const exportOption = pluginOptions.exportFormats || o.exportOptions || { csv: 'CSV' };
     const addVisible = isAddVisible(pluginOptions);
@@ -38,6 +41,9 @@ const SummaryGridControls = (props: SummaryGridPluginOptions) => {
             tableRef={(o as any).tableRef}
             title={columnChooser.title} ungroupedLabel={columnChooser.ungroupedLabel}
             width={columnChooser.width} />}
+        {showDensity && <DensityButton density={(o as any).density}
+            setDensity={(o as any).setDensity}
+            title={densityCfg.title} disabled={densityCfg.disabled} />}
         <ExportDataButton exportOption={exportOption}
             visible={pluginOptions.export?.visible} disabled={pluginOptions.export?.disabled}
             queryRef={o.queryRef} {...pluginOptions.export} />

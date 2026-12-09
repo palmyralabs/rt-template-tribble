@@ -8,6 +8,7 @@ import '../../template/Layout.css';
 import { PalmyraGrid } from "@palmyralabs/rt-forms-mantine";
 import { getTitle } from "../util/TitleUtil";
 import { useGridSelection } from "./useGridSelection";
+import { EmptyPanel } from "../widgets/EmptyPanel";
 
 interface IGridInput extends ISummaryGridInput {
     gridRef?: any,
@@ -86,6 +87,7 @@ function SummaryGrid(props: IGridInput) {
     }
 
     const DataGridControls = props.DataGridControls || SummaryGridControls
+    const EmptyComponent = props.EmptyChild || (() => <EmptyPanel />)
     const rowClick = !props.disableRowClick ? handleRowClick : () => { }
 
     return (
@@ -98,7 +100,7 @@ function SummaryGrid(props: IGridInput) {
                 columns={props.columns} pagination={props.pagination} pageSize={props.pageSize}
                 getPluginOptions={props.getPluginOptions} defaultParams={props.defaultParams}
                 DataGridControls={DataGridControls} DataGridControlProps={{ newRecord, exportOptions: props.exportOptions }}
-                DataGridPagination={props.DataGridPagination} EmptyChild={props.EmptyChild}
+                DataGridPagination={props.DataGridPagination} EmptyChild={EmptyComponent}
                 endPoint={props.options.endPoint} endPointOptions={props.options.endPointOptions}
                 onRowClick={rowClick}  {...props.options} onDataChange={handleDataChange}
                 onFetchFailure={props.onFetchFailure}

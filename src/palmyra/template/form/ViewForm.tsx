@@ -35,6 +35,15 @@ function ViewForm(props: IFormViewInput) {
                 <div>{props.leftContent ? props.leftContent : getTitle(props.title, 'view')}</div>
                 <div className="py-form-header-button-container">
                     {props.customBtn}
+                </div>
+            </div>
+            {props.headerContent}
+            <PalmyraViewForm id={id} {...props.options} onQueryData={props.onQueryData}
+                errorVariant={props.errorVariant} ref={formRef}>
+                {props.children}
+            </PalmyraViewForm>
+            {(showBackButton || showEditButton) &&
+                <div className="py-form-footer">
                     {showBackButton &&
                         <Button onClick={goToGrid}
                             className='py-filled-button'
@@ -48,13 +57,7 @@ function ViewForm(props: IFormViewInput) {
                             leftSection={<RiEdit2Fill className="py-button-icon"/>}>
                             Edit
                         </Button>}
-                </div>
-            </div>
-            {props.headerContent}
-            <PalmyraViewForm id={id} {...props.options} onQueryData={props.onQueryData}
-                errorVariant={props.errorVariant} ref={formRef}>
-                {props.children}
-            </PalmyraViewForm>
+                </div>}
         </div>
     );
 }

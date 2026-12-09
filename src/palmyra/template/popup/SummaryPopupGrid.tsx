@@ -9,6 +9,7 @@ import { IDialogForm, SummaryDialogForm } from "./SummaryDialogForm";
 import { SummaryDrawerForm } from "./SummaryDrawerForm";
 import { PopupGridControls } from "./PopupGridControls";
 import { useGridSelection } from "../form/useGridSelection";
+import { EmptyPanel } from "../widgets/EmptyPanel";
 import '../../template/Layout.css';
 import { getTitle } from "../util/TitleUtil";
 
@@ -98,6 +99,7 @@ function SummaryPopupGrid(props: IPopupGridInput) {
     const DataGridControls = props.DataGridControls || PopupGridControls
 
     const PopupForm = (popup == 'drawer') ? SummaryDrawerForm : SummaryDialogForm
+    const EmptyComponent = props.EmptyChild || (() => <EmptyPanel />)
     const rowClick = !props.disableRowClick ? handleRowClick : () => { }
 
     return (<div className="py-grid-container">
@@ -107,7 +109,7 @@ function SummaryPopupGrid(props: IPopupGridInput) {
             </div>}
         <PalmyraGrid title={getTitle(props.title, 'grid')} columns={props.columns} DataGridControlProps={{ setFormData: setData, exportOptions: props.exportOptions }}
             pagination={props.pagination} onDataChange={handleDataChange} lsKey={props.lsKey}
-            DataGridControls={DataGridControls} DataGridPagination={props.DataGridPagination} EmptyChild={props.EmptyChild}
+            DataGridControls={DataGridControls} DataGridPagination={props.DataGridPagination} EmptyChild={EmptyComponent}
             onRowClick={rowClick} defaultParams={props.defaultParams}
             endPoint={props.options.endPoint} endPointOptions={props.options.endPointOptions}
             pageSize={props.pageSize} {...props.options} getPluginOptions={props.getPluginOptions}

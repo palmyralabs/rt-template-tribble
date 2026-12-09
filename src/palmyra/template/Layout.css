@@ -99,6 +99,21 @@
     gap: 10px;
 }
 
+.py-form-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    background: var(--default-bgcolor, #ffffff);
+    border-top: 1px solid var(--border-color, #e6e8ee);
+}
+
 /* -- Grid Style  -- */
 .py-grid-container {
     padding: 10px;

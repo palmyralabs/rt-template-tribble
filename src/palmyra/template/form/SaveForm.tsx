@@ -53,24 +53,24 @@ function SaveForm(props: IFormEditInput) {
             <form onKeyDown={handleKeyPress}>
                 <div className='py-form-header-container'>
                     <div>{getTitle(props.title, 'edit')}</div>
-                    <div className="py-form-header-button-container">
-                        <Button
-                            className='py-cancel-filled-button'
-                            onClick={() => window.history.back()}
-                            leftSection={<IoMdClose className="py-button-icon" />}>
-                            Cancel
-                        </Button>
-                        <Button disabled={!isValid}
-                            className={!isValid ? 'py-disabled-button' : 'py-filled-button'}
-                            onClick={saveFormData} leftSection={<FaCheck className="py-button-icon" />}>
-                            <u>S</u>ave
-                        </Button>
-                    </div>
                 </div>
                 <PalmyraEditForm mode="save" id={id} {...props.options} onQueryData={onQueryData}
                     errorVariant={props.errorVariant} onValidChange={setValid} ref={formRef}>
                     {props.children}
                 </PalmyraEditForm>
+                <div className="py-form-footer">
+                    <Button
+                        className='py-cancel-filled-button'
+                        onClick={() => window.history.back()}
+                        leftSection={<IoMdClose className="py-button-icon" />}>
+                        Cancel
+                    </Button>
+                    <Button disabled={!isValid}
+                        className={!isValid ? 'py-disabled-button' : 'py-filled-button'}
+                        onClick={saveFormData} leftSection={<FaCheck className="py-button-icon" />}>
+                        <u>S</u>ave
+                    </Button>
+                </div>
             </form>
         </div >
     );

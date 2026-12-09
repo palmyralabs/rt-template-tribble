@@ -84,17 +84,6 @@ function EditForm(props: IFormEditInput) {
                     <div>{getTitle(props.title, 'edit')}</div>
                     <div className="py-form-header-button-container">
                         {props.customBtn}
-                        <Button
-                            className='py-cancel-filled-button'
-                            onClick={() => window.history.back()}
-                            leftSection={<IoMdClose className="py-button-icon"/>}>
-                            Cancel
-                        </Button>
-                        <Button disabled={isDisabled}
-                            className={isDisabled ? 'py-disabled-button' : 'py-filled-button'}
-                            onClick={saveFormData} leftSection={<FaCheck className="py-button-icon"/>}>
-                            <u>S</u>ave
-                        </Button>
                     </div>
                 </div>
                 {props.headerContent}
@@ -102,6 +91,19 @@ function EditForm(props: IFormEditInput) {
                     errorVariant={props.errorVariant} onValidChange={setValid} ref={formRef}>
                     {props.children}
                 </PalmyraEditForm>
+                <div className="py-form-footer">
+                    <Button
+                        className='py-cancel-filled-button'
+                        onClick={() => window.history.back()}
+                        leftSection={<IoMdClose className="py-button-icon"/>}>
+                        Cancel
+                    </Button>
+                    <Button disabled={isDisabled}
+                        className={isDisabled ? 'py-disabled-button' : 'py-filled-button'}
+                        onClick={saveFormData} leftSection={<FaCheck className="py-button-icon"/>}>
+                        <u>S</u>ave
+                    </Button>
+                </div>
             </form>
         </div >
     );

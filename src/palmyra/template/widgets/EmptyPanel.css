@@ -1,0 +1,38 @@
+.py-empty-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--form-field-label-color, #8a8f9c);
+}
+
+.py-empty-panel-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--body-bgcolor, #f3f4f6);
+    color: var(--primary-color, #0c77e3);
+}
+
+.py-empty-panel-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--default-text-color, #3b3b46);
+}
+
+.py-empty-panel-desc {
+    font-size: 13px;
+    max-width: 420px;
+    line-height: 1.5;
+    color: var(--form-field-label-color, #8a8f9c);
+}
+
+.py-empty-panel-action {
+    margin-top: 8px;
+}

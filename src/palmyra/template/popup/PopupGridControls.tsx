@@ -1,4 +1,4 @@
-import { ExportDataButton, FilterButton, QuickSearch } from "@palmyralabs/rt-forms-mantine";
+import { DensityButton, ExportDataButton, FilterButton, QuickSearch } from "@palmyralabs/rt-forms-mantine";
 
 import { ITemplateGridControlConfig, PopupGridPluginOptions } from "../Types";
 import { Button } from "@mantine/core";
@@ -22,6 +22,9 @@ const PopupGridControls = (props: PopupGridPluginOptions) => {
         return () => document.removeEventListener('keydown', onKey);
     }, [props.setFormData]);
 
+    const densityCfg = pluginOptions.density || {};
+    const showDensity = densityCfg.visible === true && typeof (o as any).setDensity === 'function';
+
     const exportOption = pluginOptions.exportFormats || o.exportOptions || { csv: 'CSV' };
     const addVisible = isAddVisible(pluginOptions);
     const handleAdd = pluginOptions.onNewClick || (() => props.setFormData({}));
@@ -36,6 +39,9 @@ const PopupGridControls = (props: PopupGridPluginOptions) => {
             <Button variant="subtle" className="py-reset-button" onClick={pluginOptions.onClearFilters}>
                 Clear filters ({activeFilters})
             </Button>}
+        {showDensity && <DensityButton density={(o as any).density}
+            setDensity={(o as any).setDensity}
+            title={densityCfg.title} disabled={densityCfg.disabled} />}
         <ExportDataButton exportOption={exportOption}
             visible={pluginOptions.export?.visible} disabled={pluginOptions.export?.disabled}
             queryRef={o.queryRef} {...pluginOptions.export} />
