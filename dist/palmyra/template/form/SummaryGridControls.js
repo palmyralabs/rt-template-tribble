@@ -1,55 +1,61 @@
 import { Fragment as e, jsx as t, jsxs as n } from "react/jsx-runtime";
 import { Button as r } from "@mantine/core";
-import { ColumnChooserButton as i, ExportDataButton as a, FilterButton as o, QuickSearch as s } from "@palmyralabs/rt-forms-mantine";
+import { ColumnChooserButton as i, DensityButton as a, ExportDataButton as o, FilterButton as s, QuickSearch as c } from "@palmyralabs/rt-forms-mantine";
 //#region src/palmyra/template/form/SummaryGridControls.tsx
-var c = (e) => e ? Object.values(e).filter((e) => e != null && e !== "").length : 0, l = (e) => e.addVisible !== !1 && (!e.aclCode || !e.aclCheck || e.aclCheck(e.aclCode)), u = (u) => {
-	let { getPluginOptions: d, ...f } = u, p = d ? d() : {}, m = p.columnChooser || {}, h = m.visible !== !1 && Array.isArray(f.columns) && f.columns.length > 0, g = p.exportFormats || f.exportOptions || { csv: "CSV" }, _ = l(p), v = p.onNewClick || (() => u.newRecord()), y = c(p.filters);
+var l = (e) => e ? Object.values(e).filter((e) => e != null && e !== "").length : 0, u = (e) => e.addVisible !== !1 && (!e.aclCode || !e.aclCheck || e.aclCheck(e.aclCode)), d = (d) => {
+	let { getPluginOptions: f, ...p } = d, m = f ? f() : {}, h = m.columnChooser || {}, g = h.visible !== !1 && Array.isArray(p.columns) && p.columns.length > 0, _ = m.density || {}, v = _.visible === !0 && typeof p.setDensity == "function", y = m.exportFormats || p.exportOptions || { csv: "CSV" }, b = u(m), x = m.onNewClick || (() => d.newRecord()), S = l(m.filters);
 	return /* @__PURE__ */ n(e, { children: [
-		p.filterField,
-		(f.quickSearch || p.quickSearch?.visible) && /* @__PURE__ */ t(s, {
+		m.filterField,
+		(p.quickSearch || m.quickSearch?.visible) && /* @__PURE__ */ t(c, {
 			width: "200",
-			queryRef: f.queryRef,
-			columns: f.columns,
-			...p.quickSearch,
-			attribute: typeof f.quickSearch == "string" ? f.quickSearch : void 0,
-			filterController: f.filterController
+			queryRef: p.queryRef,
+			columns: p.columns,
+			...m.quickSearch,
+			attribute: typeof p.quickSearch == "string" ? p.quickSearch : void 0,
+			filterController: p.filterController
 		}),
-		/* @__PURE__ */ t(o, {
-			...f,
-			getPluginOptions: d
+		/* @__PURE__ */ t(s, {
+			...p,
+			getPluginOptions: f
 		}),
-		y > 0 && p.onClearFilters && /* @__PURE__ */ n(r, {
+		S > 0 && m.onClearFilters && /* @__PURE__ */ n(r, {
 			variant: "subtle",
 			className: "py-reset-button",
-			onClick: p.onClearFilters,
+			onClick: m.onClearFilters,
 			children: [
 				"Clear filters (",
-				y,
+				S,
 				")"
 			]
 		}),
-		h && /* @__PURE__ */ t(i, {
-			columns: f.columns,
-			tableRef: f.tableRef,
-			title: m.title,
-			ungroupedLabel: m.ungroupedLabel,
-			width: m.width
+		g && /* @__PURE__ */ t(i, {
+			columns: p.columns,
+			tableRef: p.tableRef,
+			title: h.title,
+			ungroupedLabel: h.ungroupedLabel,
+			width: h.width
 		}),
-		/* @__PURE__ */ t(a, {
-			exportOption: g,
-			visible: p.export?.visible,
-			disabled: p.export?.disabled,
-			queryRef: f.queryRef,
-			...p.export
+		v && /* @__PURE__ */ t(a, {
+			density: p.density,
+			setDensity: p.setDensity,
+			title: _.title,
+			disabled: _.disabled
 		}),
-		p.customBtn,
-		_ && /* @__PURE__ */ t(r, {
-			onClick: v,
-			...p.add,
+		/* @__PURE__ */ t(o, {
+			exportOption: y,
+			visible: m.export?.visible,
+			disabled: m.export?.disabled,
+			queryRef: p.queryRef,
+			...m.export
+		}),
+		m.customBtn,
+		b && /* @__PURE__ */ t(r, {
+			onClick: x,
+			...m.add,
 			className: "py-action-button",
-			children: p.addText || "Add"
+			children: m.addText || "Add"
 		})
 	] });
 };
 //#endregion
-export { u as SummaryGridControls };
+export { d as SummaryGridControls };

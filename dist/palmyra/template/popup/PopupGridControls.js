@@ -2,52 +2,58 @@ import { handlekeyPress as e } from "../util/handlekeyPress.js";
 import { jsx as t, jsxs as n } from "react/jsx-runtime";
 import { useEffect as r } from "react";
 import { Button as i } from "@mantine/core";
-import { ExportDataButton as a, FilterButton as o, QuickSearch as s } from "@palmyralabs/rt-forms-mantine";
+import { DensityButton as a, ExportDataButton as o, FilterButton as s, QuickSearch as c } from "@palmyralabs/rt-forms-mantine";
 //#region src/palmyra/template/popup/PopupGridControls.tsx
-var c = (e) => e ? Object.values(e).filter((e) => e != null && e !== "").length : 0, l = (e) => e.addVisible !== !1 && (!e.aclCode || !e.aclCheck || e.aclCheck(e.aclCode)), u = (u) => {
-	let { getPluginOptions: d, ...f } = u, p = d ? d() : {};
+var l = (e) => e ? Object.values(e).filter((e) => e != null && e !== "").length : 0, u = (e) => e.addVisible !== !1 && (!e.aclCode || !e.aclCheck || e.aclCheck(e.aclCode)), d = (d) => {
+	let { getPluginOptions: f, ...p } = d, m = f ? f() : {};
 	r(() => {
-		let t = e(() => u.setFormData({}), "n", { alt: !0 });
+		let t = e(() => d.setFormData({}), "n", { alt: !0 });
 		return document.addEventListener("keydown", t), () => document.removeEventListener("keydown", t);
-	}, [u.setFormData]);
-	let m = p.exportFormats || f.exportOptions || { csv: "CSV" }, h = l(p), g = p.onNewClick || (() => u.setFormData({})), _ = c(p.filters);
+	}, [d.setFormData]);
+	let h = m.density || {}, g = h.visible === !0 && typeof p.setDensity == "function", _ = m.exportFormats || p.exportOptions || { csv: "CSV" }, v = u(m), y = m.onNewClick || (() => d.setFormData({})), b = l(m.filters);
 	return /* @__PURE__ */ n("div", { children: [
-		p.filterField,
-		f.quickSearch && /* @__PURE__ */ t(s, {
+		m.filterField,
+		p.quickSearch && /* @__PURE__ */ t(c, {
 			width: "200",
-			queryRef: f.queryRef,
-			columns: f.columns,
-			...p.quickSearch
+			queryRef: p.queryRef,
+			columns: p.columns,
+			...m.quickSearch
 		}),
-		/* @__PURE__ */ t(o, {
-			...f,
-			getPluginOptions: d
+		/* @__PURE__ */ t(s, {
+			...p,
+			getPluginOptions: f
 		}),
-		_ > 0 && p.onClearFilters && /* @__PURE__ */ n(i, {
+		b > 0 && m.onClearFilters && /* @__PURE__ */ n(i, {
 			variant: "subtle",
 			className: "py-reset-button",
-			onClick: p.onClearFilters,
+			onClick: m.onClearFilters,
 			children: [
 				"Clear filters (",
-				_,
+				b,
 				")"
 			]
 		}),
-		/* @__PURE__ */ t(a, {
-			exportOption: m,
-			visible: p.export?.visible,
-			disabled: p.export?.disabled,
-			queryRef: f.queryRef,
-			...p.export
+		g && /* @__PURE__ */ t(a, {
+			density: p.density,
+			setDensity: p.setDensity,
+			title: h.title,
+			disabled: h.disabled
 		}),
-		p.customBtn,
-		h && /* @__PURE__ */ t(i, {
+		/* @__PURE__ */ t(o, {
+			exportOption: _,
+			visible: m.export?.visible,
+			disabled: m.export?.disabled,
+			queryRef: p.queryRef,
+			...m.export
+		}),
+		m.customBtn,
+		v && /* @__PURE__ */ t(i, {
 			className: "py-action-button",
-			onClick: g,
-			...p.add,
-			children: p.addText || "Add"
+			onClick: y,
+			...m.add,
+			children: m.addText || "Add"
 		})
 	] });
 };
 //#endregion
-export { u as PopupGridControls };
+export { d as PopupGridControls };

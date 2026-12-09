@@ -1,103 +1,106 @@
+import { EmptyPanel as e } from "../widgets/EmptyPanel.js";
 import '../../../assets/Layout.css';/* empty css                     */
-import { getTitle as e } from "../util/TitleUtil.js";
-import { useGridSelection as t } from "../form/useGridSelection.js";
-import { SummaryDialogForm as n } from "./SummaryDialogForm.js";
-import { SummaryDrawerForm as r } from "./SummaryDrawerForm.js";
-import { PopupGridControls as i } from "./PopupGridControls.js";
-import { jsx as a, jsxs as o } from "react/jsx-runtime";
-import { useEffect as s, useRef as c } from "react";
-import { PalmyraGrid as l } from "@palmyralabs/rt-forms-mantine";
-import { topic as u } from "@palmyralabs/ts-utils";
-import { useGridColumnCustomizer as d } from "@palmyralabs/rt-forms";
+import { getTitle as t } from "../util/TitleUtil.js";
+import { useGridSelection as n } from "../form/useGridSelection.js";
+import { SummaryDialogForm as r } from "./SummaryDialogForm.js";
+import { SummaryDrawerForm as i } from "./SummaryDrawerForm.js";
+import { PopupGridControls as a } from "./PopupGridControls.js";
+import { jsx as o, jsxs as s } from "react/jsx-runtime";
+import { useEffect as c, useRef as l } from "react";
+import { PalmyraGrid as u } from "@palmyralabs/rt-forms-mantine";
+import { topic as d } from "@palmyralabs/ts-utils";
+import { useGridColumnCustomizer as f } from "@palmyralabs/rt-forms";
 //#region src/palmyra/template/popup/SummaryPopupGrid.tsx
-function f(f) {
-	let p = f.pageName + "/viewPage", m = f.pageName + "/newPage", h = f.pageName + "/refresh", g = f.popup || "drawer", _ = c(null), v = f.gridRef || c(null), y = f.idKey || "id", b = c([]), x = d({}), S = t({
-		selectable: f.selectable,
-		idKey: y,
-		dataRef: b,
-		onSelectionChange: f.onSelectionChange
-	}), C = S.enabled ? {
-		...f.customizer || x,
-		getTableOptions: S.getTableOptions,
-		preProcessColumns: S.preProcessColumns
-	} : f.customizer, w = (e, t) => {
-		b.current = e || [], f.onDataChange && f.onDataChange(e, t);
+function p(p) {
+	let m = p.pageName + "/viewPage", h = p.pageName + "/newPage", g = p.pageName + "/refresh", _ = p.popup || "drawer", v = l(null), y = p.gridRef || l(null), b = p.idKey || "id", x = l([]), S = f({}), C = n({
+		selectable: p.selectable,
+		idKey: b,
+		dataRef: x,
+		onSelectionChange: p.onSelectionChange
+	}), w = C.enabled ? {
+		...p.customizer || S,
+		getTableOptions: C.getTableOptions,
+		preProcessColumns: C.preProcessColumns
+	} : p.customizer, T = (e, t) => {
+		x.current = e || [], p.onDataChange && p.onDataChange(e, t);
 	};
-	s(() => {
-		var e = u.subscribe(p, (e, t) => {
-			E(t);
-		}), t = u.subscribe(h, (e) => {
-			v.current && v.current.refresh();
-		}), n = u.subscribe(m, (e, t) => {
-			E(t);
+	c(() => {
+		var e = d.subscribe(m, (e, t) => {
+			D(t);
+		}), t = d.subscribe(g, (e) => {
+			y.current && y.current.refresh();
+		}), n = d.subscribe(h, (e, t) => {
+			D(t);
 		});
 		return () => {
-			u.unsubscribe(e), u.unsubscribe(n), u.unsubscribe(t);
+			d.unsubscribe(e), d.unsubscribe(n), d.unsubscribe(t);
 		};
 	}, []);
-	let T = (e) => {
-		E(e);
-	}, E = (e) => {
-		_.current && _.current.setData(e);
-	}, D = f.DataGridControls || i, O = g == "drawer" ? r : n, k = f.disableRowClick ? () => {} : T;
-	return /* @__PURE__ */ o("div", {
+	let E = (e) => {
+		D(e);
+	}, D = (e) => {
+		v.current && v.current.setData(e);
+	}, O = p.DataGridControls || a, k = _ == "drawer" ? i : r, A = p.EmptyChild || (() => /* @__PURE__ */ o(e, {})), j = p.disableRowClick ? () => {} : E;
+	return /* @__PURE__ */ s("div", {
 		className: "py-grid-container",
 		children: [
-			S.enabled && f.selectionBarContent && S.selectedRows.length > 0 && /* @__PURE__ */ a("div", {
+			C.enabled && p.selectionBarContent && C.selectedRows.length > 0 && /* @__PURE__ */ o("div", {
 				className: "py-grid-selection-bar",
-				children: f.selectionBarContent(S.selectedRows, S.clear)
+				children: p.selectionBarContent(C.selectedRows, C.clear)
 			}),
-			/* @__PURE__ */ a(l, {
-				title: e(f.title, "grid"),
-				columns: f.columns,
+			/* @__PURE__ */ o(u, {
+				title: t(p.title, "grid"),
+				columns: p.columns,
 				DataGridControlProps: {
-					setFormData: E,
-					exportOptions: f.exportOptions
+					setFormData: D,
+					exportOptions: p.exportOptions
 				},
-				pagination: f.pagination,
-				onDataChange: w,
-				lsKey: f.lsKey,
-				DataGridControls: D,
-				onRowClick: k,
-				defaultParams: f.defaultParams,
-				endPoint: f.options.endPoint,
-				endPointOptions: f.options.endPointOptions,
-				pageSize: f.pageSize,
-				...f.options,
-				getPluginOptions: f.getPluginOptions,
-				onFetchFailure: f.onFetchFailure,
-				initParams: f.filter ? { filter: f.filter } : void 0,
-				ref: v,
-				customizer: C,
-				quickSearch: f.quickSearch,
-				showFooter: f.showFooter,
-				paginationPosition: f.paginationPosition,
-				paginationOptions: f.paginationOptions,
-				onFilterEvent: f.onFilterEvent,
-				filterStrategy: f.filterStrategy,
-				filterControllerRef: f.filterControllerRef,
-				stickyHeader: f.stickyHeader,
-				maxHeight: f.maxHeight,
-				groupBy: f.groupBy,
-				groupCollapsible: f.groupCollapsible,
-				defaultCollapsedGroups: f.defaultCollapsedGroups,
-				aggregations: f.aggregations,
-				summaryLabel: f.summaryLabel,
-				columnPinning: f.columnPinning,
-				rowPinning: f.rowPinning,
-				loadingOverlay: f.loadingOverlay,
-				loader: f.loader,
-				loadingText: f.loadingText,
-				transformResult: f.transformResult,
-				transformRequest: f.transformRequest
+				pagination: p.pagination,
+				onDataChange: T,
+				lsKey: p.lsKey,
+				DataGridControls: O,
+				DataGridPagination: p.DataGridPagination,
+				EmptyChild: A,
+				onRowClick: j,
+				defaultParams: p.defaultParams,
+				endPoint: p.options.endPoint,
+				endPointOptions: p.options.endPointOptions,
+				pageSize: p.pageSize,
+				...p.options,
+				getPluginOptions: p.getPluginOptions,
+				onFetchFailure: p.onFetchFailure,
+				initParams: p.filter ? { filter: p.filter } : void 0,
+				ref: y,
+				customizer: w,
+				quickSearch: p.quickSearch,
+				showFooter: p.showFooter,
+				paginationPosition: p.paginationPosition,
+				paginationOptions: p.paginationOptions,
+				onFilterEvent: p.onFilterEvent,
+				filterStrategy: p.filterStrategy,
+				filterControllerRef: p.filterControllerRef,
+				stickyHeader: p.stickyHeader,
+				maxHeight: p.maxHeight,
+				groupBy: p.groupBy,
+				groupCollapsible: p.groupCollapsible,
+				defaultCollapsedGroups: p.defaultCollapsedGroups,
+				aggregations: p.aggregations,
+				summaryLabel: p.summaryLabel,
+				columnPinning: p.columnPinning,
+				rowPinning: p.rowPinning,
+				loadingOverlay: p.loadingOverlay,
+				loader: p.loader,
+				loadingText: p.loadingText,
+				transformResult: p.transformResult,
+				transformRequest: p.transformRequest
 			}),
-			/* @__PURE__ */ a(O, {
-				...f,
-				gridRef: v,
-				ref: _
+			/* @__PURE__ */ o(k, {
+				...p,
+				gridRef: y,
+				ref: v
 			})
 		]
 	});
 }
 //#endregion
-export { f as SummaryPopupGrid };
+export { p as SummaryPopupGrid };

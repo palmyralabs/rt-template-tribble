@@ -35,24 +35,9 @@ function d(d) {
 			children: [
 				/* @__PURE__ */ i("div", {
 					className: "py-form-header-container",
-					children: [/* @__PURE__ */ r("div", { children: e(d.title, "new") }), /* @__PURE__ */ i("div", {
+					children: [/* @__PURE__ */ r("div", { children: e(d.title, "new") }), /* @__PURE__ */ r("div", {
 						className: "py-form-header-button-container",
-						children: [
-							d.customBtn,
-							/* @__PURE__ */ r(s, {
-								className: "py-cancel-filled-button",
-								onClick: () => window.history.back(),
-								leftSection: /* @__PURE__ */ r(t, { className: "py-button-icon" }),
-								children: "Cancel"
-							}),
-							/* @__PURE__ */ i(s, {
-								disabled: T,
-								className: T ? "py-disabled-button" : "py-filled-button",
-								onClick: C,
-								leftSection: /* @__PURE__ */ r(n, { className: "py-button-icon" }),
-								children: [/* @__PURE__ */ r("u", { children: "S" }), "ave"]
-							})
-						]
+						children: d.customBtn
 					})]
 				}),
 				d.headerContent,
@@ -63,6 +48,21 @@ function d(d) {
 					ref: h,
 					initialData: g,
 					children: d.children
+				}),
+				/* @__PURE__ */ i("div", {
+					className: "py-form-footer",
+					children: [/* @__PURE__ */ r(s, {
+						className: "py-cancel-filled-button",
+						onClick: () => window.history.back(),
+						leftSection: /* @__PURE__ */ r(t, { className: "py-button-icon" }),
+						children: "Cancel"
+					}), /* @__PURE__ */ i(s, {
+						disabled: T,
+						className: T ? "py-disabled-button" : "py-filled-button",
+						onClick: C,
+						leftSection: /* @__PURE__ */ r(n, { className: "py-button-icon" }),
+						children: [/* @__PURE__ */ r("u", { children: "S" }), "ave"]
+					})]
 				})
 			]
 		})

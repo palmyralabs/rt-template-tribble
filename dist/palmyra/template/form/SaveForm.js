@@ -24,10 +24,23 @@ function d(d) {
 			onKeyDown: (e) => {
 				e.ctrlKey && e.key === "s" && (e.preventDefault(), p && b());
 			},
-			children: [/* @__PURE__ */ i("div", {
-				className: "py-form-header-container",
-				children: [/* @__PURE__ */ r("div", { children: e(d.title, "edit") }), /* @__PURE__ */ i("div", {
-					className: "py-form-header-button-container",
+			children: [
+				/* @__PURE__ */ r("div", {
+					className: "py-form-header-container",
+					children: /* @__PURE__ */ r("div", { children: e(d.title, "edit") })
+				}),
+				/* @__PURE__ */ r(l, {
+					mode: "save",
+					id: g,
+					...d.options,
+					onQueryData: v,
+					errorVariant: d.errorVariant,
+					onValidChange: m,
+					ref: h,
+					children: d.children
+				}),
+				/* @__PURE__ */ i("div", {
+					className: "py-form-footer",
 					children: [/* @__PURE__ */ r(s, {
 						className: "py-cancel-filled-button",
 						onClick: () => window.history.back(),
@@ -40,17 +53,8 @@ function d(d) {
 						leftSection: /* @__PURE__ */ r(n, { className: "py-button-icon" }),
 						children: [/* @__PURE__ */ r("u", { children: "S" }), "ave"]
 					})]
-				})]
-			}), /* @__PURE__ */ r(l, {
-				mode: "save",
-				id: g,
-				...d.options,
-				onQueryData: v,
-				errorVariant: d.errorVariant,
-				onValidChange: m,
-				ref: h,
-				children: d.children
-			})]
+				})
+			]
 		})
 	});
 }
